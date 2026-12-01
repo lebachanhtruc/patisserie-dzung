@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Pâtisserie Dzung | Bánh Mì Artisanal, Street Food Vietnamienne & Traiteur à Brossard (Rive-Sud Montréal)</title>
+  <title>Pâtisserie Dzung Brossard | Menu, Bánh Mì, Desserts Vietnamiens &amp; Traiteur (4.9★)</title>
   <meta name="theme-color" content="#FCF8F0" />
 
   <!-- SEO & Social Meta -->
-  <meta name="description" content="Pâtisserie Dzung au 5918 Avenue Auteuil, Brossard (Rive-Sud Montréal) — Meilleur Bánh Mì artisanal croustillant, street food vietnamienne de Saigon (Bánh Tráng Phơi Sương, Bánh Tráng Cuốn, Cơm Cháy), pâtisseries traditionnelles (Bánh Da Lợn, Bánh Xu Xuê), chè frais, café au sel, thé au lait 3D & service traiteur." />
-  <meta name="keywords" content="Pâtisserie Dzung, Patisserie Dzung Brossard, Bánh Mì Brossard, Meilleur Banh Mi Rive-Sud Montréal, Street Food Vietnamienne Brossard, Bánh Tráng Phơi Sương Canada, Bánh Tráng Cuốn Sốt Bơ Me, Cơm Cháy Chà Bông, Bánh Da Lợn Lá Dứa, Bánh Xu Xuê, Chè Việt Nam Brossard, Sâm Bổ Lượng, Cà Phê Muối Montreal, Trà Sữa Thau 3D, Traiteur Vietnamien Brossard, Đặt Tiệc Món Việt Brossard, Vietnamese Catering South Shore Montreal" />
+  <meta name="description" content="Pâtisserie Dzung à Brossard (4.9★ · 119 avis) — Menu complet 40+ plats &amp; prix : Bánh Mì artisanal, desserts vietnamiens (Chè, Bánh Da Lợn), street food de Saigon &amp; traiteur. 5918 Av. Auteuil." />
+  <meta name="keywords" content="Pâtisserie Dzung, Patisserie Dzung Brossard, Patisserie Dzung Brossard Menu, Patisserie Dzung Brossard Reviews, Dessert Brossard, Vietnamese Dessert Brossard, Vietnamese Bakery Brossard, Pâtisserie Vietnamienne Brossard, Bánh Mì Brossard, Meilleur Banh Mi Rive-Sud Montréal, Street Food Vietnamienne Brossard, Bánh Tráng Phơi Sương Canada, Bánh Tráng Cuốn Sốt Bơ Me, Cơm Cháy Chà Bông, Bánh Da Lợn Lá Dứa, Bánh Xu Xuê, Chè Việt Nam Brossard, Sâm Bổ Lượng, Cà Phê Muối Montreal, Trà Sữa Thau 3D, Traiteur Vietnamien Brossard, Đặt Tiệc Món Việt Brossard, Vietnamese Catering South Shore Montreal" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://www.patisseriedzung.ca/" />
   <meta property="og:url" content="https://www.patisseriedzung.ca/" />
@@ -16,8 +16,8 @@
   <meta property="og:locale" content="fr_CA" />
   <meta property="og:locale:alternate" content="vi_VN" />
   <meta property="og:locale:alternate" content="en_CA" />
-  <meta property="og:title" content="Pâtisserie Dzung | Bánh Mì Artisanal, Street Food Vietnamienne & Traiteur à Brossard" />
-  <meta property="og:description" content="Découvrez nos Bánh Mì traditionnels faits maison, nos pâtisseries ancestrales 100% naturelles, notre street food de Saigon et notre service traiteur au 5918 Avenue Auteuil, Brossard, QC." />
+  <meta property="og:title" content="Pâtisserie Dzung Brossard | Menu 40+ Plats, Bánh Mì, Desserts Vietnamiens &amp; Traiteur (4.9★)" />
+  <meta property="og:description" content="Menu complet 40+ plats &amp; prix (4.9★ · 119 avis) : Bánh Mì artisanal, desserts vietnamiens (Chè, Bánh Da Lợn), street food de Saigon &amp; traiteur au 5918 Avenue Auteuil, Brossard, QC." />
   <meta property="og:image" content="https://www.patisseriedzung.ca/assets/images/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -75,7 +75,7 @@
       "@type": "AggregateRating",
       "ratingValue": "4.9",
       "bestRating": "5",
-      "ratingCount": "95"
+      "ratingCount": "119"
     },
     "hasMenu": {
       "@type": "Menu",
@@ -173,6 +173,7 @@
     window.DZUNG_GA4_ID = 'G-W9FL83TS52';
     window.DZUNG_CLARITY_ID = 'zibylbhr9v';
     window.DZUNG_CONSENT_KEY = 'dzung_consent_v1';
+    window.DZUNG_AB_HERO_KEY = 'dzung_ab_hero_cta_v1';
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 
@@ -180,6 +181,26 @@
     try {
       dzungSavedConsent = window.localStorage.getItem(window.DZUNG_CONSENT_KEY);
     } catch (_) {}
+
+    // Resolve 50/50 Hero CTA A/B variant BEFORE gtag config/page_view to eliminate (not set) in GA4
+    var dzungHeroVariant = 'A';
+    try {
+      var dzAbParam = new URLSearchParams(window.location.search).get('ab');
+      if (dzAbParam && (dzAbParam.toUpperCase() === 'A' || dzAbParam.toUpperCase() === 'B')) {
+        dzungHeroVariant = dzAbParam.toUpperCase();
+      } else {
+        var dzSavedAb = window.localStorage.getItem(window.DZUNG_AB_HERO_KEY);
+        if (dzSavedAb === 'A' || dzSavedAb === 'B') {
+          dzungHeroVariant = dzSavedAb;
+        } else {
+          dzungHeroVariant = Math.random() < 0.5 ? 'A' : 'B';
+          window.localStorage.setItem(window.DZUNG_AB_HERO_KEY, dzungHeroVariant);
+        }
+      }
+    } catch (_) {
+      dzungHeroVariant = 'A';
+    }
+    window.DZUNG_AB_HERO_VARIANT = dzungHeroVariant;
 
     window.gtag('consent', 'default', {
       analytics_storage: dzungSavedConsent === 'granted' ? 'granted' : 'denied',
@@ -195,7 +216,11 @@
       gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.DZUNG_GA4_ID);
       document.head.appendChild(gaScript);
       window.gtag('js', new Date());
-      window.gtag('config', window.DZUNG_GA4_ID, { send_page_view: true });
+      window.gtag('set', 'user_properties', { ab_hero_cta: dzungHeroVariant });
+      window.gtag('config', window.DZUNG_GA4_ID, {
+        send_page_view: true,
+        ab_hero_cta: dzungHeroVariant
+      });
     }
 
     // Microsoft Clarity loader — strictly gated on Law 25 analytics opt-in
@@ -1694,8 +1719,8 @@
   </dialog>
 
   <!-- Scripts: translations -> menu-data -> main -->
-  <script src="js/translations.js?v=20261127e"></script>
+  <script src="js/translations.js?v=20261201a"></script>
   <script src="js/menu-data.js?v=20261127f"></script>
-  <script src="js/main.js?v=20261127f"></script>
+  <script src="js/main.js?v=20261201a"></script>
 </body>
 </html>

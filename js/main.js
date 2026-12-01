@@ -553,7 +553,10 @@ function initSiteHeaderHeightObserver() {
 }
 
 const AB_HERO_STORAGE_KEY = 'dzung_ab_hero_cta_v1';
-let activeHeroVariant = 'A';
+let activeHeroVariant =
+  window.DZUNG_AB_HERO_VARIANT === 'A' || window.DZUNG_AB_HERO_VARIANT === 'B'
+    ? window.DZUNG_AB_HERO_VARIANT
+    : 'A';
 let hasTrackedInitialView = false;
 
 function setClarityTag(key, value) {
@@ -579,22 +582,28 @@ function initHeroCtaExperiment() {
   const menuBtn = document.getElementById('hero-cta-menu');
   if (!row || !callBtn || !menuBtn) return;
 
-  let variant = null;
-  try {
-    const urlParam = new URLSearchParams(window.location.search).get('ab');
-    if (urlParam && (urlParam.toUpperCase() === 'A' || urlParam.toUpperCase() === 'B')) {
-      variant = urlParam.toUpperCase();
-    } else {
-      const saved = window.localStorage.getItem(AB_HERO_STORAGE_KEY);
-      if (saved === 'A' || saved === 'B') {
-        variant = saved;
+  let variant =
+    window.DZUNG_AB_HERO_VARIANT === 'A' || window.DZUNG_AB_HERO_VARIANT === 'B'
+      ? window.DZUNG_AB_HERO_VARIANT
+      : null;
+  if (!variant) {
+    try {
+      const urlParam = new URLSearchParams(window.location.search).get('ab');
+      if (urlParam && (urlParam.toUpperCase() === 'A' || urlParam.toUpperCase() === 'B')) {
+        variant = urlParam.toUpperCase();
       } else {
-        variant = Math.random() < 0.5 ? 'A' : 'B';
-        window.localStorage.setItem(AB_HERO_STORAGE_KEY, variant);
+        const saved = window.localStorage.getItem(AB_HERO_STORAGE_KEY);
+        if (saved === 'A' || saved === 'B') {
+          variant = saved;
+        } else {
+          variant = Math.random() < 0.5 ? 'A' : 'B';
+          window.localStorage.setItem(AB_HERO_STORAGE_KEY, variant);
+        }
       }
+    } catch (_) {
+      variant = 'A';
     }
-  } catch (_) {
-    variant = 'A';
+    window.DZUNG_AB_HERO_VARIANT = variant;
   }
 
   activeHeroVariant = variant;
