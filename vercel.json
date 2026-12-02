@@ -83,6 +83,16 @@
       "permanent": false
     },
     {
+      "source": "/tv",
+      "destination": "/?utm_source=instore_tv&utm_medium=qr&utm_campaign=tv_full_menu&utm_content=center_poster#menu",
+      "permanent": false
+    },
+    {
+      "source": "/qr-tv",
+      "destination": "/?utm_source=instore_tv&utm_medium=qr&utm_campaign=tv_full_menu&utm_content=center_poster#menu",
+      "permanent": false
+    },
+    {
       "source": "/qr-goibo",
       "destination": "/goi-bo?utm_source=packaging&utm_medium=qr&utm_campaign=goi_bo_box",
       "permanent": false

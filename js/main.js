@@ -630,6 +630,29 @@ function initHeroCtaExperiment() {
 }
 
 function initAnalyticsTracking() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utmMedium = (params.get('utm_medium') || '').toLowerCase();
+    const utmSource = params.get('utm_source') || '';
+    const utmCampaign = params.get('utm_campaign') || '';
+    const utmContent = params.get('utm_content') || '';
+    if (utmMedium === 'qr' || utmMedium === 'qr_code') {
+      const scanKey = `dzung_qr_tracked_${utmSource}_${utmCampaign}_${utmContent}`;
+      if (!window.sessionStorage.getItem(scanKey)) {
+        window.sessionStorage.setItem(scanKey, '1');
+        setClarityTag('qr_source', utmSource || 'unknown');
+        setClarityTag('qr_campaign', utmCampaign || 'menu');
+        trackEvent('qr_menu_scan', {
+          qr_source: utmSource || 'instore',
+          qr_medium: utmMedium,
+          qr_campaign: utmCampaign || 'menu',
+          qr_content: utmContent || 'default',
+          landing_hash: window.location.hash || '#menu'
+        });
+      }
+    }
+  } catch (_) {}
+
   document.addEventListener('click', (e) => {
     const tracked = e.target.closest('[data-track]');
     if (!tracked) return;
