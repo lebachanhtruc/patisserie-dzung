@@ -3,23 +3,28 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/menu",
-      "destination": "/#menu",
-      "permanent": false
-    },
-    {
-      "source": "/menu/",
-      "destination": "/#menu",
-      "permanent": false
-    },
-    {
       "source": "/menu.html",
-      "destination": "/#menu",
+      "destination": "/menu",
       "permanent": false
     },
     {
       "source": "/thuc-don",
-      "destination": "/#menu",
+      "destination": "/menu",
+      "permanent": false
+    },
+    {
+      "source": "/dessert",
+      "destination": "/desserts",
+      "permanent": false
+    },
+    {
+      "source": "/che",
+      "destination": "/desserts",
+      "permanent": false
+    },
+    {
+      "source": "/patisseries",
+      "destination": "/desserts",
       "permanent": false
     },
     {
@@ -100,7 +105,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|css/|js/|goi-bo(?:/|$)|favicon|robots\\.txt|sitemap\\.xml|google[a-z0-9]+\\.html).*)",
+      "source": "/((?!assets/|css/|js/|goi-bo(?:/|$)|menu(?:/|$)|desserts(?:/|$)|favicon|robots\\.txt|sitemap\\.xml|google[a-z0-9]+\\.html).*)",
       "destination": "/index.html"
     }
   ]
