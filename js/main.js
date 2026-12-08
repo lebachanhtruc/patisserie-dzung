@@ -180,33 +180,6 @@ const GALLERY_ITEMS = [
     }
   },
   {
-    id: 'gal-reel-bap-xao',
-    type: 'video',
-    category: 'videos',
-    src: 'assets/videos/bap-xao-reel.mp4',
-    poster: 'assets/images/bap-xao-reel-poster.jpg',
-    width: 720,
-    height: 1280,
-    badge: {
-      fr: '🎬 Reel 20s · 12$ · Plat Chaud',
-      vi: '🎬 Reel 20s · 12$ · Món Nóng',
-      en: '🎬 20s Reel · $12 · Hot Dish',
-      zh: '🎬 20秒短视频 · 12$ · 热食'
-    },
-    title: {
-      fr: 'Maïs Sauté au Beurre, Crevettes Séchées & Œuf Salé (12$)',
-      vi: 'Bắp Xào Bơ Tôm Khô Trứng Muối (12$)',
-      en: 'Buttered Stir-Fried Corn with Dried Shrimp & Salted Egg ($12)',
-      zh: '黄油咸蛋黄虾米炒玉米（12$）'
-    },
-    desc: {
-      fr: 'Vidéo 9:16 (FR / EN) · 12$ : grains de maïs sucré sautés au beurre parfumé, sauce onctueuse au jaune d’œuf salé, crevettes séchées, oignons verts et échalotes frites croustillantes (sans porc). Préparé chaud en ~15 min (appelez ~1 h avant).',
-      vi: 'Video dọc 9:16 (FR / EN) · 12$ : bắp Mỹ ngọt xào đẫm bơ thơm béo, áo sốt trứng muối mặn bùi, tôm khô, hành lá và hành phi giòn (không da heo). Xào nóng trong ~15 phút tại tiệm (khuyên gọi đặt trước ~1 tiếng).',
-      en: 'Vertical 9:16 reel (FR / EN) · $12: sweet corn stir-fried in rich butter, creamy salted egg yolk sauce, dried shrimp, green onions, and crispy fried shallots (pork-free). Cooked fresh hot in ~15 min (1h call-ahead recommended).',
-      zh: '竖版 9:16 短视频 (FR / EN) · 12$：香浓黄油翻炒甜玉米粒，裹上绵密咸蛋黄酱，配鲜香虾米、葱花与酥脆红葱酥（不含猪肉）。到店现炒约 15 分钟（建议提前 1 小时致电预订）。'
-    }
-  },
-  {
     id: 'gal-reel-xoi-ga',
     type: 'video',
     category: 'videos',
@@ -1540,7 +1513,7 @@ function buildDishMetaHtml(item) {
 function renderBapXaoAllergens() {
   const container = document.getElementById('bap-xao-allergens');
   if (!container) return;
-  container.innerHTML = buildAllergenChipsHtml(['dairy', 'egg', 'shellfish'], ['pork_free']);
+  container.innerHTML = buildAllergenChipsHtml(['fish'], ['pork_free', 'dairy_free']);
 }
 
 let lazyMediaObserver = null;
@@ -1582,12 +1555,8 @@ function initLazyMedia(root = document) {
     });
   }
 
-  // Fallback for browsers without native <video loading="lazy"> (e.g. Firefox, Safari)
-  if (typeof HTMLMediaElement === 'undefined' || Object.hasOwn(HTMLMediaElement.prototype, 'loading')) {
-    return;
-  }
-
-  const lazyVideos = [...root.querySelectorAll('video[loading="lazy"], audio[loading="lazy"][controls]')].filter(
+  // IntersectionObserver lazy poster loading for off-screen videos (valid HTML5 data-lazy-video)
+  const lazyVideos = [...root.querySelectorAll('video[data-lazy-video]')].filter(
     el => !el.dataset.lazyBound
   );
   if (!lazyVideos.length || typeof IntersectionObserver === 'undefined') return;
@@ -1651,7 +1620,7 @@ function toggleTeaserReelPlay() {
   if (video.paused || video.ended) {
     video.muted = false;
     video.play().catch(() => {});
-    trackEvent('reel_play', { item: 'hot-bap-xao', source: 'home_teaser', lang: currentLang });
+    trackEvent('reel_play', { item: 'hot-xoi-ga', source: 'home_teaser', lang: currentLang });
   } else {
     video.pause();
   }
@@ -1667,8 +1636,8 @@ function openReelInGallery() {
     b.classList.toggle('active', b.getAttribute('data-gallery-filter') === 'videos');
   });
   renderGallery('videos');
-  openGalleryLightbox('gal-reel-bap-xao');
-  trackEvent('reel_play', { item: 'hot-bap-xao', source: 'gallery_lightbox', lang: currentLang });
+  openGalleryLightbox('gal-reel-xoi-ga');
+  trackEvent('reel_play', { item: 'hot-xoi-ga', source: 'gallery_lightbox', lang: currentLang });
 }
 
 function handleDishTutorialToggle(detailsEl) {
@@ -1785,7 +1754,7 @@ function buildDishCardHtml(item, btnAddText) {
           <video
             class="dish-tutorial-video"
             controls
-            loading="lazy"
+            data-lazy-video="true"
             preload="none"
             playsinline
             width="${tvWidth}"
@@ -2475,7 +2444,7 @@ function buildGalleryCardHtml(item, isSpotlightFeatured, zoomHint) {
     : (isSpotlightFeatured ? 'gallery-card is-featured' : (isVideo ? 'gallery-card is-video' : 'gallery-card is-photo'));
 
   const mediaHtml = isVideo
-    ? `<video class="gallery-card-media-el" src="${item.src}" ${item.poster ? `poster="${item.poster}"` : ''} width="${item.width || 720}" height="${item.height || 1280}" loading="lazy" preload="none" muted loop playsinline></video>
+    ? `<video class="gallery-card-media-el" src="${item.src}" ${item.poster ? `poster="${item.poster}"` : ''} width="${item.width || 720}" height="${item.height || 1280}" data-lazy-video="true" preload="none" muted loop playsinline></video>
        <span class="gallery-video-play-icon" aria-hidden="true">▶</span>`
     : `<img class="gallery-card-media-el" src="${item.src}" alt="${title}" loading="lazy" width="${item.width || 1024}" height="${item.height || 764}" />`;
 

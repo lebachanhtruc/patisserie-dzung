@@ -1,17 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.patisseriedzung.ca/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.patisseriedzung.ca/" />
-    <xhtml:link rel="alternate" hreflang="vi" href="https://www.patisseriedzung.ca/" />
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.patisseriedzung.ca/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.patisseriedzung.ca/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.patisseriedzung.ca/" />
     <image:image>
       <image:loc>https://www.patisseriedzung.ca/assets/images/hero-dzung-food.jpg</image:loc>
       <image:title>Pâtisserie Dzung — Bánh Mì Artisanal &amp; Street Food Vietnamienne à Brossard</image:title>

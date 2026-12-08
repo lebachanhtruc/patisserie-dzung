@@ -5,7 +5,7 @@
 
 const TRANSLATIONS = {
   fr: {
-    page_title: "Pâtisserie Dzung Brossard | Menu, Bánh Mì, Desserts Vietnamiens & Traiteur (4.9★)",
+    page_title: "Pâtisserie Dzung Brossard | Menu, Bánh Mì & Desserts (4.9★)",
     // Header & Navigation
     nav_home: "Accueil",
     nav_story: "Histoire",
@@ -374,11 +374,11 @@ const TRANSLATIONS = {
     perk_btn_review: "⭐ Partager un Avis Google ↗",
     perk_btn_ig: "📸 Suivre @patisseriedzung ↗",
     perk_btn_menu: "🥖 Explorer les Bánh Mì ➔",
-    bap_xao_badge: "🔥 Plat Chaud au Menu · 12$ · Street Food Saigon",
-    bap_xao_kicker: "Reel Vidéo 20s (FR / EN) · Prêt en ~15 min",
-    bap_xao_title: "Maïs Sauté au Beurre, Crevettes Séchées & Œuf Salé — 12$",
-    bap_xao_desc: "Grains de maïs sucré généreusement sautés au beurre parfumé, enrobés d'une sauce onctueuse au jaune d'œuf salé et garnis de crevettes séchées savoureuses, d'oignons verts et d'échalotes frites croustillantes. Préparé chaud en ~15 minutes sur place !",
-    bap_xao_note: "💡 Sans précommande 24h : préparé chaud en ~15 min à l'arrivée. Conseil : appelez le (514) 880-8388 ~1 h avant votre venue ! Recette sans porc & sans arachides · Allergènes : lait/beurre, œuf (jaune d'œuf salé), crustacés (crevettes séchées).",
+    bap_xao_badge: "🔥 Plat Chaud Signature · 20$ · Cuisine de Saigon",
+    bap_xao_kicker: "Reel Vidéo 20s (VI / FR / EN) · Prêt en ~15 min",
+    bap_xao_title: "Xôi Gà Mắm Nhĩ — Riz Gluant au Poulet Caramélisé · 20$",
+    bap_xao_desc: "Cuisse de poulet dorée et caramélisée dans notre glaçage maison au nước mắm nhĩ première pression, servie chaude sur un riz gluant parfumé avec légumes marinés (đồ chua), coriandre fraîche et oignons verts.",
+    bap_xao_note: "💡 Préparé chaud en ~15 min à l'arrivée (sans précommande 24h). Appelez le (514) 880-8388 pour récupérer chaud sans attente ! Recette sans porc, sans produits laitiers & sans arachides · Allergène : poisson (sauce nước mắm).",
     bap_xao_btn_play: "▶ Lire la vidéo 20s (avec son)",
     bap_xao_btn_pause: "⏸ Mettre en pause",
     bap_xao_btn_gallery: "🎬 Ouvrir dans Vidéos & Reels",
@@ -397,7 +397,7 @@ const TRANSLATIONS = {
   },
 
   vi: {
-    page_title: "Pâtisserie Dzung Brossard | Menu 40+ Món, Bánh Mì, Chè & Bánh Việt, Đặt Tiệc (4.9★)",
+    page_title: "Pâtisserie Dzung Brossard | Menu 40 Món & Chè (4.9★)",
     // Header & Navigation
     nav_home: "Trang Chủ",
     nav_story: "Câu Chuyện",
@@ -766,11 +766,11 @@ const TRANSLATIONS = {
     perk_btn_review: "⭐ Chia Sẻ Đánh Giá Google ↗",
     perk_btn_ig: "📸 Follow @patisseriedzung ↗",
     perk_btn_menu: "🥖 Chọn Bánh Mì Ngay ➔",
-    bap_xao_badge: "🔥 Món Nóng Mới · 12$ · Hương Vị Sài Gòn",
-    bap_xao_kicker: "Reel Giới Thiệu 20s (FR / EN) · Xào Nóng 15 Phút",
-    bap_xao_title: "Bắp Xào Bơ Tôm Khô Trứng Muối — 12$",
-    bap_xao_desc: "Hạt bắp Mỹ giòn ngọt xào đẫm bơ thơm béo, áo đều lớp sốt trứng muối mặn bùi, kết hợp cùng tôm khô đậm đà, hành lá tươi và hành phi giòn rụm (không da heo). Ghé tiệm gọi món xào nóng trong ~15 phút!",
-    bap_xao_note: "💡 Không cần đặt trước 24h : ghé tiệm cần khoảng 15 phút để xào nóng. Khuyên bạn gọi (514) 880-8388 đặt trước ~1 tiếng để lấy nóng liền không phải đợi ! Không thịt heo / không da heo · Không đậu phộng · Có: bơ (sữa), trứng muối, tôm khô.",
+    bap_xao_badge: "🔥 Món Nóng Bán Chạy · 20$ · Hương Vị Sài Gòn",
+    bap_xao_kicker: "Reel Giới Thiệu 20s (VI / FR / EN) · Sẵn Sàng ~15 Phút",
+    bap_xao_title: "Xôi Gà Mắm Nhĩ Đậm Đà — 20$",
+    bap_xao_desc: "Đùi gà góc tư rim nước mắm nhĩ thượng hạng óng ánh đậm đà, phục vụ nóng hổi trên xôi nếp dẻo thơm thấm sốt, ăn kèm đồ chua củ cải cà rốt giòn thanh, ngò rí và hành lá tươi.",
+    bap_xao_note: "💡 Món nóng sẵn sàng ~15 phút (không cần đặt trước 24h). Gọi (514) 880-8388 đặt trước để ghé lấy nóng liền không phải đợi ! Không thịt heo · Không sữa · Không đậu phộng · Có: cá (nước mắm nhĩ).",
     bap_xao_btn_play: "▶ Phát Video 20s (Có tiếng)",
     bap_xao_btn_pause: "⏸ Tạm dừng video",
     bap_xao_btn_gallery: "🎬 Mở mục Video & Reels",
@@ -789,7 +789,7 @@ const TRANSLATIONS = {
   },
 
   en: {
-    page_title: "Pâtisserie Dzung Brossard | Menu, Bánh Mì, Vietnamese Desserts & Catering (4.9★)",
+    page_title: "Pâtisserie Dzung Brossard | Menu, Banh Mi & Desserts (4.9★)",
     // Header & Navigation
     nav_home: "Home",
     nav_story: "Story",
@@ -1158,11 +1158,11 @@ const TRANSLATIONS = {
     perk_btn_review: "⭐ Share Google Review ↗",
     perk_btn_ig: "📸 Follow @patisseriedzung ↗",
     perk_btn_menu: "🥖 Explore Bánh Mì ➔",
-    bap_xao_badge: "🔥 Now on Hot Menu · $12 · Saigon Street Food",
-    bap_xao_kicker: "20s Video Reel (FR / EN) · Cooked Fresh in ~15 Min",
-    bap_xao_title: "Buttered Stir-Fried Corn with Dried Shrimp & Salted Egg — $12",
-    bap_xao_desc: "Sweet corn kernels generously stir-fried in rich, fragrant butter, coated in a creamy salted egg yolk sauce, and tossed with savory dried shrimp, fresh green onions, and crispy fried shallots (pork-free). Cooked steaming hot to order in ~15 minutes!",
-    bap_xao_note: "💡 No 24h pre-order required: ~15 min wait when ordered in-store. Tip: call (514) 880-8388 ~1 hour ahead for piping-hot zero-wait pickup! Pork-free & peanut-free recipe · Contains dairy (butter), egg (salted egg yolk), shellfish (dried shrimp).",
+    bap_xao_badge: "🔥 Signature Hot Dish · $20 · Saigon Kitchen",
+    bap_xao_kicker: "20s Video Reel (VI / FR / EN) · Ready in ~15 Min",
+    bap_xao_title: "Xôi Gà Mắm Nhĩ — Fish Sauce Chicken Sticky Rice · $20",
+    bap_xao_desc: "Whole chicken leg quarter glazed in caramelized first-press fish sauce (nước mắm nhĩ), served steaming hot over fragrant sticky rice with crunchy pickled daikon & carrot, fresh cilantro, and scallions.",
+    bap_xao_note: "💡 Freshly served hot in ~15 min (no 24h pre-order required). Call (514) 880-8388 ahead for quick pickup! Pork-free, dairy-free & peanut-free recipe · Contains fish (fish sauce).",
     bap_xao_btn_play: "▶ Play 20s Reel (With Sound)",
     bap_xao_btn_pause: "⏸ Pause Video",
     bap_xao_btn_gallery: "🎬 Open in Videos & Reels",
@@ -1181,7 +1181,7 @@ const TRANSLATIONS = {
   },
 
   zh: {
-    page_title: "Pâtisserie Dzung Brossard | 完整菜单、越南手工法包、越式甜品糖水与宴会餐饮 (4.9★)",
+    page_title: "Pâtisserie Dzung Brossard | 越式法包菜单与甜品 (4.9★)",
     // Header & Navigation
     nav_home: "首页",
     nav_story: "品牌故事",
@@ -1550,11 +1550,11 @@ const TRANSLATIONS = {
     perk_btn_review: "⭐ 前往 Google 写评价 ↗",
     perk_btn_ig: "📸 关注 @patisseriedzung ↗",
     perk_btn_menu: "🥖 挑选越式法包 ➔",
-    bap_xao_badge: "🔥 全新热食上线 · 12$ · 西贡街头风味",
-    bap_xao_kicker: "20秒精彩短视频 (FR / EN) · 现点现炒约 15 分钟",
-    bap_xao_title: "黄油咸蛋黄虾米炒玉米 — 12$",
-    bap_xao_desc: "清甜爽脆的玉米粒以浓郁香醇的黄油大火翻炒，均匀裹上绵密沙香的咸蛋黄酱，搭配咸鲜虾米、新鲜葱花与酥脆红葱酥（不含猪肉/猪皮）。到店下单现炒约 15 分钟热腾腾上桌！",
-    bap_xao_note: "💡 无需提前 24 小时预订：到店下单约需 15 分钟现炒出锅。建议提前约 1 小时致电 (514) 880-8388 预约取餐免久等！配方不含猪肉及花生 · 含乳制品（黄油）、蛋类（咸蛋黄）、甲壳类（虾米）。",
+    bap_xao_badge: "🔥 招牌人气热食 · 20$ · 西贡风味",
+    bap_xao_kicker: "20秒精彩短视频 (VI / FR / EN) · 约 15 分钟现做",
+    bap_xao_title: "极品鱼露焖鸡糯米饭（Xôi Gà Mắm Nhĩ）— 20$",
+    bap_xao_desc: "整只鸡腿以特调头道鱼露慢火焖至油亮焦香，铺在热蒸软糯弹牙的香糯米饭上，佐以爽脆酸白红萝卜丝、鲜香菜与翠绿葱花。",
+    bap_xao_note: "💡 无需提前 24 小时预订，到店约 15 分钟即可热腾腾出餐。建议提前致电 (514) 880-8388 预约免久等！不含猪肉、乳制品及花生 · 含鱼类（鱼露）。",
     bap_xao_btn_play: "▶ 播放 20 秒短视频（有声）",
     bap_xao_btn_pause: "⏸ 暂停视频",
     bap_xao_btn_gallery: "🎬 前往视频专区查看",

@@ -15,7 +15,7 @@
   --gold-crust: #E8A838;
   --gold-crust-hover: #F0B64C;
   --gold-soft: #F7DFA8;
-  --red-chili: #C83E2B;
+  --red-chili: #A32A1A;
   --mint-soft: #E6F0EA;
   --line-warm: #DFD5C3;
 
@@ -348,7 +348,7 @@ h4:focus,
 .brand-wordmark-sub {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #9E6D19;
+  color: #7C540F;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-top: 2px;
@@ -844,7 +844,7 @@ h4:focus,
   font-size: 0.46rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: var(--red-chili);
+  color: var(--ink-pandan);
   margin-top: 3px;
   text-transform: uppercase;
 }
@@ -6906,4 +6906,40 @@ dialog.privacy-dialog::backdrop {
     width: 100%;
     justify-content: center;
   }
+}
+
+/* SEO Wave 2 — Restrained contextual links (Franco-Saigon Daylight) */
+.dz-inline-seo-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-pandan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(20, 61, 43, 0.45);
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+.dz-inline-seo-link:hover {
+  color: var(--red-chili);
+  text-decoration-color: var(--red-chili);
+}
+.dz-inline-seo-link--block {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+}
+.dz-cat-seo-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(247, 223, 168, 0.55);
+  transition: color 0.18s ease;
+}
+.dz-cat-seo-link:hover {
+  color: #FFFFFF;
 }

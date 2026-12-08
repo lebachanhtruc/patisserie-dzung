@@ -309,7 +309,6 @@ const MENU_ITEMS = [
       en: 'No 24h pre-order required: freshly cooked in ~15 min at the shop. Tip: call (514) 880-8388 ~1 hour ahead for zero-wait pickup! Pork-free & peanut-free recipe.',
       zh: '无需提前 24 小时预订：到店下单现炒约需 15 分钟。建议提前约 1 小时致电 (514) 880-8388 预约取餐免久等！配方不含猪肉及花生。'
     },
-    videoReel: 'gal-reel-bap-xao',
     image: 'assets/images/menu-hot-bap-xao.jpg'
   },
 
@@ -1462,7 +1461,7 @@ const MENU_ITEMS = [
     },
     allergens: ['dairy'],
     dietary: ['vegetarian', 'gluten_free', 'pork_free', 'peanut_free_recipe'],
-    image: 'assets/images/menu-dessert-n30.jpg'
+    image: 'assets/images/hero-dzung-food.jpg'
   },
   {
     id: 'ds-sua-chua',
@@ -1484,7 +1483,7 @@ const MENU_ITEMS = [
     },
     desc: {
       fr: "L'acidité douce fermentée naturellement se marie parfaitement avec le fromage onctueux. Ingrédients : yaourt fermenté naturellement combiné à du fromage crémeux.",
-      vi: 'Vị chua thanh lên men tự nhiên hòa quyện hoàn quyện cùng phô mai béo mịn. Thành phần gồm sữa chua lên men tự nhiên kết hợp phô mai béo mịn.',
+      vi: 'Vị chua thanh lên men tự nhiên hòa quyện cùng phô mai béo mịn. Thành phần gồm sữa chua lên men tự nhiên kết hợp phô mai béo mịn.',
       en: 'Natural fermented tanginess perfectly blended with creamy cheese. Ingredients: naturally fermented yogurt combined with creamy cheese.',
       zh: '天然发酵的清酸味与顺滑的芝士完美融合。成分：天然发酵酸奶结合浓郁芝士。'
     },
@@ -1496,7 +1495,7 @@ const MENU_ITEMS = [
     },
     allergens: ['dairy'],
     dietary: ['vegetarian', 'gluten_free', 'pork_free', 'peanut_free_recipe'],
-    image: 'assets/images/menu-dessert-sua-chua.jpg'
+    image: 'assets/images/hero-dzung-food.jpg'
   },
   {
     id: 'ds-mu-trom',

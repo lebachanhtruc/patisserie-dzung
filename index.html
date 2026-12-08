@@ -16,8 +16,8 @@
   <meta property="og:locale" content="fr_CA" />
   <meta property="og:locale:alternate" content="vi_VN" />
   <meta property="og:locale:alternate" content="en_CA" />
-  <meta property="og:title" content="Pâtisserie Dzung Brossard | Menu 40+ Plats, Bánh Mì, Desserts Vietnamiens &amp; Traiteur (4.9★)" />
-  <meta property="og:description" content="Menu complet 40+ plats &amp; prix (4.9★ · 127 avis) : Bánh Mì artisanal, desserts vietnamiens (Chè, Bánh Da Lợn), street food de Saigon &amp; traiteur au 5918 Avenue Auteuil, Brossard, QC." />
+  <meta property="og:title" content="Pâtisserie Dzung Brossard | Menu 40 Plats, Bánh Mì, Desserts Vietnamiens &amp; Traiteur (4.9★)" />
+  <meta property="og:description" content="Menu complet 40 plats &amp; prix (4.9★ · 127 avis) : Bánh Mì artisanal, desserts vietnamiens (Chè, Bánh Da Lợn), street food de Saigon &amp; traiteur au 5918 Avenue Auteuil, Brossard, QC." />
   <meta property="og:image" content="https://www.patisseriedzung.ca/assets/images/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -30,140 +30,596 @@
 
   <!-- LocalBusiness / Restaurant + Full Menu Structured Data (JSON-LD) for Google Search & Maps -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": ["Restaurant", "Bakery"],
-    "name": "Pâtisserie Dzung",
-    "alternateName": ["Patisserie Dzung Brossard", "Sandwicherie Dzung", "Bánh Mì & Street Food Pâtisserie Dzung"],
-    "description": "Sanctuaire du Bánh Mì artisanal croustillant, de la street food vietnamienne de Saigon, des pâtisseries traditionnelles vietnamiennes 100% naturelles et du service traiteur à Brossard (Rive-Sud de Montréal).",
-    "image": [
-      "https://www.patisseriedzung.ca/assets/images/hero-dzung-food.jpg",
-      "https://www.patisseriedzung.ca/assets/images/gallery-poster-banh-mi.jpg",
-      "https://www.patisseriedzung.ca/assets/images/gallery-poster-banh-trang-cuon.jpg"
-    ],
-    "url": "https://www.patisseriedzung.ca/",
-    "sameAs": [
-      "https://www.instagram.com/patisseriedzung/"
-    ],
-    "telephone": "+1-514-880-8388",
-    "email": "patisseriedzung@gmail.com",
-    "priceRange": "$$",
-    "acceptsReservations": "False",
-    "servesCuisine": ["Vietnamese", "Bánh Mì", "Vietnamese Street Food", "Vietnamese Pastries", "Desserts", "Bubble Tea", "Catering"],
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "5918 Avenue Auteuil",
-      "addressLocality": "Brossard",
-      "addressRegion": "QC",
-      "postalCode": "J4Z 1N2",
-      "addressCountry": "CA"
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "Restaurant",
+    "Bakery"
+  ],
+  "@id": "https://www.patisseriedzung.ca/#business",
+  "name": "Pâtisserie Dzung",
+  "alternateName": [
+    "Patisserie Dzung Brossard",
+    "Sandwicherie Dzung",
+    "Bánh Mì & Street Food Pâtisserie Dzung"
+  ],
+  "description": "Pâtisserie vietnamienne, bánh mì artisanal croustillant, street food de Saigon, 16 desserts Chè & pâtisseries au pandan naturel et service traiteur à Brossard (Rive-Sud de Montréal).",
+  "image": [
+    "https://www.patisseriedzung.ca/assets/images/hero-dzung-food.jpg",
+    "https://www.patisseriedzung.ca/assets/images/gallery-poster-banh-mi.jpg",
+    "https://www.patisseriedzung.ca/assets/images/menu-dessert-n20.jpg"
+  ],
+  "logo": "https://www.patisseriedzung.ca/assets/images/logo.png",
+  "url": "https://www.patisseriedzung.ca/",
+  "hasMap": "https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu",
+  "sameAs": [
+    "https://www.instagram.com/patisseriedzung/",
+    "https://www.ubereats.com/ca/store/sandwicherie-dzung/OvjZxhSPTG2GgmX3JNVUXw"
+  ],
+  "telephone": "+1-514-880-8388",
+  "email": "patisseriedzung@gmail.com",
+  "priceRange": "$–$$",
+  "acceptsReservations": false,
+  "servesCuisine": [
+    "Vietnamese",
+    "Bánh Mì",
+    "Vietnamese Street Food",
+    "Vietnamese Pastries",
+    "Vietnamese Desserts",
+    "Chè",
+    "Bubble Tea",
+    "Catering"
+  ],
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Brossard"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 45.4714654,
-      "longitude": -73.4587648
+    {
+      "@type": "City",
+      "name": "Longueuil"
     },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "10:30",
-        "closes": "20:00"
-      }
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "bestRating": "5",
-      "ratingCount": "127"
+    {
+      "@type": "City",
+      "name": "Saint-Hubert"
     },
-    "hasMenu": {
-      "@type": "Menu",
-      "name": "Menu Pâtisserie Dzung Brossard — Bánh Mì, Street Food & Desserts Vietnamiens",
-      "url": "https://www.patisseriedzung.ca/menu",
-      "hasMenuSection": [
-        {
-          "@type": "MenuSection",
-          "name": "Bánh Mì Artisanal Vietnamien",
-          "hasMenuItem": [
-            { "@type": "MenuItem", "name": "N1. Bánh Mì Thịt Muối Đặc Biệt / Baguette Spéciale au Porc Salé", "offers": { "@type": "Offer", "price": "11.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N2. Bánh Mì Xíu Mại Trứng Muối / Baguette aux Boulettes et Jaune d'Œuf Salé", "offers": { "@type": "Offer", "price": "11.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N3. Bánh Mì Gà Xé Bơ Tỏi / Baguette au Poulet Effiloché, Beurre et Ail", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N4. Bánh Mì Muối Ớt Chà Bông / Baguette Grillée au Sel Pimenté et Rousong", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N5. Bánh Mì Thịt Nướng / Baguette au Porc Grillé", "offers": { "@type": "Offer", "price": "9.50", "priceCurrency": "CAD" } }
-          ]
-        },
-        {
-          "@type": "MenuSection",
-          "name": "Plats Chauds / Món Nóng",
-          "hasMenuItem": [
-            { "@type": "MenuItem", "name": "Xôi Gà Mắm Nhĩ / Riz Gluant au Poulet Caramélisé à la Sauce de Poisson", "offers": { "@type": "Offer", "price": "20.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "Mì Gà Cay Phô Mai Hàn Quốc / Nouilles Coréennes au Poulet Épicé & Fromage", "offers": { "@type": "Offer", "price": "20.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "Bắp Xào Bơ Tôm Khô Trứng Muối / Maïs Sauté au Beurre, Crevettes Séchées & Œuf Salé", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "CAD" } }
-          ]
-        },
-        {
-          "@type": "MenuSection",
-          "name": "Plats de Fête Vietnamiens / Món Ăn Bàn Tiệc Việt Nam",
-          "hasMenuItem": [
-            {
-              "@type": "MenuItem",
-              "name": "Lẩu Thái Tom-Yum / Fondue Thaïlandaise Tom-Yum",
-              "offers": [
-                { "@type": "Offer", "name": "Format 3–4 personnes / Size 3–4 người", "price": "60.00", "priceCurrency": "CAD" },
-                { "@type": "Offer", "name": "Grand format 8–10 personnes / Size 8–10 người", "price": "150.00", "priceCurrency": "CAD" }
-              ]
-            },
-            {
-              "@type": "MenuItem",
-              "name": "Gỏi Bò Khoai Môn / Salade de Bœuf & Taro Croustillant",
-              "offers": [
-                { "@type": "Offer", "name": "Plateau 3–4 personnes / Khay 3–4 người", "price": "45.00", "priceCurrency": "CAD" },
-                { "@type": "Offer", "name": "Grand plateau 9–10 personnes / Khay tiệc 9–10 người", "price": "100.00", "priceCurrency": "CAD" }
-              ]
-            }
-          ]
-        },
-        {
-          "@type": "MenuSection",
-          "name": "Street Food de Saigon & Snacks",
-          "hasMenuItem": [
-            { "@type": "MenuItem", "name": "N10. Bánh Tráng Sa Tế Tôm / Feuilles de Riz au Saté de Crevettes", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "Bánh Tráng Phơi Sương Trảng Bàng / Feuilles de Riz Assouplies à la Rosée", "offers": { "@type": "Offer", "price": "20.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "Bánh Tráng Cuốn Full Topping / Rouleaux de Galettes de Riz", "offers": { "@type": "Offer", "price": "25.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "Cơm Cháy Chà Bông Mỡ Hành / Riz Croustillant au Rousong et Huile de Ciboulette", "offers": { "@type": "Offer", "price": "20.00", "priceCurrency": "CAD" } }
-          ]
-        },
-        {
-          "@type": "MenuSection",
-          "name": "Pâtisseries Traditionnelles Vietnamiennes & Desserts (Chè)",
-          "url": "https://www.patisseriedzung.ca/desserts",
-          "hasMenuItem": [
-            { "@type": "MenuItem", "name": "Bánh Bông Lan Trứng Muối / Gâteau Éponge aux Œufs Salés", "offers": { "@type": "Offer", "price": "20.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "Bánh Da Lợn Lá Dứa Tươi / Gâteau Étagé au Pandan Frais (3 mcx)", "offers": { "@type": "Offer", "price": "8.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "Bánh Xu Xuê (Bánh Phu Thê) Lá Dứa Đậu Xanh (3 mcx)", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N20. Chè Thái Đặc Biệt / Dessert Thaïlandais au Lait de Coco", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N25. Chè Khúc Bạch / Gelée de Lait aux Amandes & Litchi", "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N28. Chè Bưởi / Dessert au Pamplemousse & Haricots Mungo", "offers": { "@type": "Offer", "price": "8.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N29. Sâm Bổ Lượng / Dessert Frais aux Racines & Fruits Séchés", "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N30. Chè Sương Sâm Sương Sáo / Dessert aux Gelées d'Herbes", "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N24. Bánh Flan / Crème Caramel Maison", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "Sữa Chua Phô Mai / Yaourt au Fromage Maison", "offers": { "@type": "Offer", "price": "3.00", "priceCurrency": "CAD" } }
-          ]
-        },
-        {
-          "@type": "MenuSection",
-          "name": "Boissons Signatures & Café Vietnamien",
-          "hasMenuItem": [
-            { "@type": "MenuItem", "name": "N41. Trà Sữa Đặc Biệt / Thé au Lait Spécial", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N46. Cà Phê Muối / Café Glacé Vietnamien à la Crème Salée", "offers": { "@type": "Offer", "price": "7.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N45. Cà Phê Sữa Đá / Café Vietnamien au Lait Glacé", "offers": { "@type": "Offer", "price": "7.00", "priceCurrency": "CAD" } },
-            { "@type": "MenuItem", "name": "N48. Trà Tắc / Thé Glacé au Kumquat", "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "CAD" } }
-          ]
-        }
-      ]
+    {
+      "@type": "City",
+      "name": "La Prairie"
+    },
+    {
+      "@type": "City",
+      "name": "Candiac"
     }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "5918 Avenue Auteuil",
+    "addressLocality": "Brossard",
+    "addressRegion": "QC",
+    "postalCode": "J4Z 1N2",
+    "addressCountry": "CA"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 45.4714654,
+    "longitude": -73.4587648
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "10:30",
+      "closes": "20:00"
+    }
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "bestRating": "5",
+    "ratingCount": "127"
+  },
+  "hasMenu": {
+    "@type": "Menu",
+    "@id": "https://www.patisseriedzung.ca/menu#menu",
+    "name": "Menu Complet & Prix — Pâtisserie Dzung Brossard (40 Plats)",
+    "url": "https://www.patisseriedzung.ca/menu",
+    "inLanguage": [
+      "fr-CA",
+      "vi",
+      "en-CA",
+      "zh"
+    ],
+    "hasMenuSection": [
+      {
+        "@type": "MenuSection",
+        "name": "Bánh Mì Artisanal Vietnamien",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "N1. Baguette Spéciale au Porc Salé",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-banh-mi-n1-thit-muoi.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "11.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N2. Baguette aux Boulettes et Jaune d'Œuf Salé",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-banh-mi-n2-xiu-mai.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "11.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N3. Baguette au Poulet Effiloché, Beurre et Ail",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-banh-mi-n3-ga-xe.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "10.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N4. Baguette Grillée au Sel Pimenté et à l'Effiloché de Porc Séché",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-banh-mi-n4-muoi-ot.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "10.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N5. Baguette au Porc Grillé",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-banh-mi-n5-thit-nuong.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "9.50",
+              "priceCurrency": "CAD"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Plats Chauds / Món Nóng",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "Xôi Gà Mắm Nhĩ · Riz Gluant Poulet Caramélisé",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-hot-xoi-ga.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "20.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Nouilles Coréennes au Poulet Épicé & Fromage",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-hot-mi-ga-cay-pho-mai.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "20.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Maïs Sauté au Beurre, Crevettes Séchées & Œuf Salé",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-hot-bap-xao.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "12.00",
+              "priceCurrency": "CAD"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Plats de Fête & Traiteur / Món Bàn Tiệc",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "Lẩu Thái Tom-Yum · Fondue Thaïlandaise Tom-Yum",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-feast-lau-thai-tom-yum.jpg",
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Format 3–4 personnes",
+                "price": "60.00",
+                "priceCurrency": "CAD"
+              },
+              {
+                "@type": "Offer",
+                "name": "Grand format 8–10 personnes",
+                "price": "150.00",
+                "priceCurrency": "CAD"
+              }
+            ]
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Gỏi Bò Khoai Môn · Salade de Bœuf & Taro Croustillant",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-feast-goi-bo-khoai-mon.jpg",
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Plateau 3–4 personnes",
+                "price": "45.00",
+                "priceCurrency": "CAD"
+              },
+              {
+                "@type": "Offer",
+                "name": "Grand plateau 9–10 personnes",
+                "price": "100.00",
+                "priceCurrency": "CAD"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Street Food de Saigon & Snacks",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "N10. Feuilles de Riz au Saté de Crevettes",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-banh-trang-n10.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "10.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N11. Rouleaux de Riz Garnis Complets",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-banh-trang-n11-full.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "25.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N12. Kit Feuilles de Riz à Mélanger (DIY)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-banh-trang-n12.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "15.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N13. Rouleaux de Riz Garnis Assouplies à la Rosée",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-banh-trang-n13.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "20.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Riz Croustillant au Rousong (Cơm Cháy Chà Bông)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-streetfood-com-chay.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "20.00",
+              "priceCurrency": "CAD"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Desserts Vietnamiens & Chè",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "N20. Chè Thái Đặc Biệt (Dessert Thaïlandais Spécial)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-dessert-n20.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "12.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N21. Chè Mỹ (Dessert Tropical au Lait de Coco)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-dessert-n21.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "10.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N22. Tàu Hủ Lạnh (Pudding De Tofu Froid)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-dessert-n22.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "5.50",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N23. Tàu Hủ Cốm (Pudding De Tofu Au Riz Vert)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-dessert-n23.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "6.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N24. Bánh Flan (Crème Caramel Flan)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-dessert-n24.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "5.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N25. Chè Khúc Bạch (Gelée De Lait Aux Amandes)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-dessert-n25.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "9.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N26. Rau Câu (Gelée Fruitée)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-dessert-n26.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "20.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N27. Chè Cốm Bưởi (Dessert Pamplemousse & Riz Gluant Vert)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-dessert-n27.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "8.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N28. Chè Bưởi (Dessert Au Pamplemousse Et Haricots Mungo)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-dessert-n28.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "8.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N29. Sâm Bổ Lượng (Cocktail De Racines Et Fruits Séchés)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-dessert-n29.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "9.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N30. Chè Sương Sâm Sương Sáo (Dessert aux Gelées d'Herbes)",
+            "image": "https://www.patisseriedzung.ca/assets/images/hero-dzung-food.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "9.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Sữa Chua Phô Mai (Yaourt au Fromage)",
+            "image": "https://www.patisseriedzung.ca/assets/images/hero-dzung-food.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "3.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Mủ Trôm Mủ Gòn (Sève de Sterculia & Gomme Kapok)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-dessert-mu-trom.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "9.00",
+              "priceCurrency": "CAD"
+            }
+          }
+        ],
+        "url": "https://www.patisseriedzung.ca/desserts"
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Pâtisseries Traditionnelles Vietnamiennes",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "Gâteau Éponge aux Œufs Salés (Bánh Bông Lan Trứng Muối)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-banh-bong-lan-trung-muoi.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "20.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Gâteau Étage Pandan & Haricot Mungo (Bánh Da Lợn)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-banh-da-lon.jpg",
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Boîte de 3 pièces",
+                "price": "8.00",
+                "priceCurrency": "CAD"
+              },
+              {
+                "@type": "Offer",
+                "name": "Boîte de 6 pièces",
+                "price": "15.00",
+                "priceCurrency": "CAD"
+              }
+            ]
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Gâteau Traditionnel Xu Xuê au Pandan & Haricot Mungo",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-banh-xu-xue.jpg",
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Boîte de 3 pièces",
+                "price": "10.00",
+                "priceCurrency": "CAD"
+              },
+              {
+                "@type": "Offer",
+                "name": "Boîte de 5 pièces",
+                "price": "15.00",
+                "priceCurrency": "CAD"
+              }
+            ]
+          }
+        ],
+        "url": "https://www.patisseriedzung.ca/desserts"
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Boissons Signatures & Café Vietnamien",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "N40. Thé au Lait (Milk Tea)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-drink-n40.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "10.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N41. Thé au Lait Spécial",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-drink-n41.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "12.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N42. Thé aux Fruits",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-drink-n42.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "9.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N43. Milo Glacé Gourmand",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-drink-n43.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "10.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N44. Café Noir Glacé",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-drink-n44.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "7.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N45. Café au Lait Glacé",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-drink-n45.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "7.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N46. Café Salé",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-drink-n46.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "7.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N47. Bạc Xỉu (Lait avec Nuage de Café)",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-drink-n47.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "7.00",
+              "priceCurrency": "CAD"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "N48. Thé Glacé au Kumquat",
+            "image": "https://www.patisseriedzung.ca/assets/images/menu-drink-n48.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "6.00",
+              "priceCurrency": "CAD"
+            }
+          }
+        ]
+      }
+    ]
   }
+}
   </script>
 
   <!-- Favicon -->
@@ -173,7 +629,9 @@
   <!-- Google Fonts: Barlow Condensed (Display), Playball (Artisanal Script with full VN/FR diacritics), Plus Jakarta Sans (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Playball&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Playball&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Playball&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Playball&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Google Analytics 4 (GA4) + Google Consent Mode v2 (Québec Law 25 Opt-in) -->
   <script>
@@ -246,7 +704,7 @@
   </script>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20261127e" />
+  <link rel="stylesheet" href="css/style.css?v=20261207a" />
 </head>
 <body>
 
@@ -255,9 +713,9 @@
        ========================================================================== -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#home" class="brand-badge-link" onclick="navigateToView('home'); return false;" aria-label="Pâtisserie Dzung Accueil">
+      <a href="#home" class="brand-badge-link" onclick="navigateToView('home'); return false;" title="Pâtisserie Dzung — Accueil">
         <div class="brand-logo-tile">
-          <img src="assets/images/logo.png" alt="Pâtisserie Dzung Logo" class="brand-logo-img" width="52" height="52" />
+          <img src="assets/images/logo.png" alt="" class="brand-logo-img" width="52" height="27" />
         </div>
         <div class="brand-wordmark">
           <span class="brand-wordmark-title">PÂTISSERIE DZUNG</span>
@@ -292,10 +750,10 @@
 
         <!-- Language Selector Dropdown (Default French, supports VI, EN, ZH) -->
         <div class="lang-selector-dropdown">
-          <button class="lang-current-btn" id="lang-btn" aria-label="Choisir la langue">
-            <span class="lang-current-flag">🇫🇷</span>
+          <button type="button" class="lang-current-btn" id="lang-btn" title="Choisir la langue" aria-haspopup="true" aria-expanded="false">
+            <span class="lang-current-flag" aria-hidden="true">🇫🇷</span>
             <span class="lang-current-code">FR</span>
-            <span class="lang-dropdown-chevron">▼</span>
+            <span class="lang-dropdown-chevron" aria-hidden="true">▼</span>
           </button>
           <ul class="lang-dropdown-menu" id="lang-menu">
             <li><button class="lang-option active" data-lang="fr"><span>🇫🇷</span> Français</button></li>
@@ -360,7 +818,7 @@
                   muted
                   loop
                   playsinline
-                  preload="auto"
+                  preload="metadata"
                   width="1200"
                   height="990"
                   poster="assets/images/hero-cinema-poster.jpg"
@@ -503,6 +961,7 @@
                 <span class="dz-pillar-bullet">✦</span>
                 <span data-i18n="pillar_3_highlight">Vert émeraude végétal &amp; parfum pur</span>
               </div>
+              <a href="/desserts" class="dz-inline-seo-link">Explorer nos 16 desserts à Brossard →</a>
             </div>
           </div>
         </div>
@@ -526,56 +985,57 @@
               <button type="button" class="btn-tactile btn-tactile-dark" onclick="navigateToView('menu')" data-i18n="home_fav_btn_all">
                 📖 TOUT LE MENU (40 SPÉCIALITÉS) ➔
               </button>
+              <a href="/menu" class="dz-inline-seo-link dz-inline-seo-link--block">Page Menu &amp; Prix complète (40 plats) ↗</a>
             </div>
           </div>
 
           <!-- Asymmetric Tasting Board: Spotlight Dish + 4 Satellite Specialties (Rendered by JS) -->
           <div class="dz-tasting-container" id="home-featured-dishes"></div>
 
-          <!-- Hot Dish Reel Spotlight: Sizzling Butter Corn (9:16 Vertical Video) -->
+          <!-- Hot Dish Reel Spotlight: Xôi Gà Mắm Nhỉ (9:16 Vertical Video) -->
           <article class="reel-teaser-card" id="home-bap-xao-coming-soon" aria-labelledby="bap-xao-teaser-title">
             <div class="reel-teaser-stage">
               <video
                 id="bap-xao-teaser-video"
                 class="reel-teaser-video"
-                loading="lazy"
+                data-lazy-video="true"
                 preload="none"
                 controls
                 playsinline
                 loop
                 width="720"
                 height="1280"
-                poster="assets/images/bap-xao-reel-poster.jpg"
-                aria-label="Vidéo Bắp Xào Bơ Tôm Khô Trứng Muối"
+                poster="assets/images/xoi-ga-mam-nhi-poster.jpg"
+                aria-label="Vidéo Xôi Gà Mắm Nhỉ — Riz Gluant au Poulet Caramélisé"
               >
-                <source src="assets/videos/bap-xao-reel.mp4" type="video/mp4" />
+                <source src="assets/videos/xoi-ga-mam-nhi-reel.mp4" type="video/mp4" />
               </video>
               <button
                 type="button"
                 class="reel-teaser-play-overlay"
                 id="bap-xao-play-overlay"
                 onclick="toggleTeaserReelPlay()"
-                aria-label="Lire la vidéo Bắp Xào"
+                aria-label="Lire la vidéo Xôi Gà Mắm Nhỉ 20s · VI / FR / EN"
               >
                 <span class="reel-play-circle" aria-hidden="true">▶</span>
-                <span class="reel-play-duration">20s · FR / EN</span>
+                <span class="reel-play-duration" aria-hidden="true">20s · VI / FR / EN</span>
               </button>
             </div>
 
             <div class="reel-teaser-body">
               <div class="reel-teaser-badges">
-                <span class="reel-teaser-badge" data-i18n="bap_xao_badge">🔥 Plat Chaud au Menu · 12$ · Street Food Saigon</span>
-                <span class="reel-teaser-kicker" data-i18n="bap_xao_kicker">Reel Vidéo 20s (FR / EN) · Prêt en ~15 min</span>
+                <span class="reel-teaser-badge" data-i18n="bap_xao_badge">🔥 Plat Chaud Signature · 20$ · Cuisine de Saigon</span>
+                <span class="reel-teaser-kicker" data-i18n="bap_xao_kicker">Reel Vidéo 20s (VI / FR / EN) · Prêt en ~15 min</span>
               </div>
               <h3 class="reel-teaser-title" id="bap-xao-teaser-title" data-i18n="bap_xao_title">
-                Maïs Sauté au Beurre, Crevettes Séchées &amp; Œuf Salé — 12$
+                Xôi Gà Mắm Nhĩ — Riz Gluant au Poulet Caramélisé · 20$
               </h3>
               <p class="reel-teaser-desc" data-i18n="bap_xao_desc">
-                Grains de maïs sucré généreusement sautés au beurre parfumé, enrobés d'une sauce onctueuse au jaune d'œuf salé et garnis de crevettes séchées savoureuses, d'oignons verts et d'échalotes frites croustillantes. Préparé chaud en ~15 minutes sur place !
+                Cuisse de poulet dorée et caramélisée dans notre glaçage maison au nước mắm nhĩ première pression, servie chaude sur un riz gluant parfumé avec légumes marinés (đồ chua), coriandre fraîche et oignons verts.
               </p>
               <div class="dish-allergens-row" id="bap-xao-allergens"></div>
               <p class="reel-teaser-note" data-i18n="bap_xao_note">
-                💡 Sans précommande 24h : préparé chaud en ~15 min à l'arrivée. Conseil : appelez le (514) 880-8388 ~1 h avant votre venue ! Recette sans porc &amp; sans arachides · Allergènes : lait/beurre, œuf (jaune d'œuf salé), crustacés (crevettes séchées).
+                💡 Préparé chaud en ~15 min à l'arrivée (sans précommande 24h). Appelez le (514) 880-8388 pour récupérer chaud sans attente ! Recette sans porc, sans produits laitiers &amp; sans arachides · Allergène : poisson (sauce nước mắm).
               </p>
               <div class="reel-teaser-actions">
                 <button type="button" class="btn-tactile btn-tactile-gold" id="bap-xao-play-btn" onclick="toggleTeaserReelPlay()" data-i18n="bap_xao_btn_play">
@@ -588,10 +1048,16 @@
             </div>
           </article>
 
-          <div class="lk-btn-row lk-home-menu-cta" style="margin-top: 28px; justify-content: center;">
+          <div class="lk-btn-row lk-home-menu-cta" style="margin-top: 28px; justify-content: center; flex-wrap: wrap; gap: 12px;">
             <button type="button" class="btn-tactile btn-tactile-outline" onclick="navigateToView('gallery')" data-i18n="home_fav_btn_gal">
               🎞️ GALERIE PHOTOS &amp; VIDÉOS
             </button>
+            <a href="/menu" class="btn-tactile btn-tactile-outline">
+              📋 MENU &amp; PRIX (40 PLATS)
+            </a>
+            <a href="/desserts" class="btn-tactile btn-tactile-outline">
+              🍮 DESSERTS BROSSARD (16)
+            </a>
           </div>
         </div>
       </section>
@@ -646,6 +1112,7 @@
                   <li data-i18n="cat_card_2_feat_1">✦ Assortiment chaud &amp; froid complet</li>
                   <li data-i18n="cat_card_2_feat_2">✦ Saveurs street food uniques au Canada</li>
                 </ul>
+                <a href="/goi-bo" class="dz-cat-seo-link">Guide vidéo Gỏi Bò Khoai Môn (28s) →</a>
               </div>
             </div>
 
@@ -664,6 +1131,7 @@
                   <li data-i18n="cat_card_3_feat_1">✦ 100% feuilles de pandan fraîches</li>
                   <li data-i18n="cat_card_3_feat_2">✦ Portions individuelles élégantes</li>
                 </ul>
+                <a href="/desserts" class="dz-cat-seo-link">Voir nos 16 desserts &amp; pâtisseries →</a>
               </div>
             </div>
           </div>
@@ -1159,7 +1627,7 @@
         <div class="container">
           <div class="story-grid">
             <div class="story-image-box">
-              <img src="assets/images/hero-dzung-store2.jpg" alt="Pâtisserie Dzung — Bánh Mì & Douceurs Vietnamiennes à Brossard" class="story-img-main" />
+              <img src="assets/images/hero-dzung-store2.jpg" alt="Pâtisserie Dzung — Bánh Mì &amp; Douceurs Vietnamiennes à Brossard" class="story-img-main" width="1024" height="764" loading="lazy" decoding="async" />
               <div class="story-floating-badge">
                 <div class="floating-number">100%</div>
                 <div class="floating-text" data-i18n="story_badge_text">Saveurs Rares &amp; Authentiques au Canada</div>
@@ -1394,9 +1862,9 @@
         <div class="footer-brand">
           <div class="footer-logo-row">
             <div class="brand-logo-tile">
-              <img src="assets/images/logo.png" alt="Pâtisserie Dzung Logo" class="brand-logo-img" width="48" height="48" />
+              <img src="assets/images/logo.png" alt="" class="brand-logo-img" width="48" height="25" loading="lazy" decoding="async" />
             </div>
-            <h4 class="footer-title" style="margin: 0;">PÂTISSERIE DZUNG</h4>
+            <h2 class="footer-title" style="margin: 0;">PÂTISSERIE DZUNG</h2>
           </div>
           <p class="footer-brand-desc" data-i18n="footer_desc">
             Pâtisserie Dzung — Le sanctuaire de la street food vietnamienne et de la haute tradition du Bánh Mì artisanal à Brossard.
@@ -1413,7 +1881,7 @@
         </div>
 
         <div>
-          <h4 class="footer-title" data-i18n="footer_hours">Horaires d'Ouverture</h4>
+          <h2 class="footer-title" data-i18n="footer_hours">Horaires d'Ouverture</h2>
           <div class="contact-info-list">
             <div data-i18n="footer_hours_week">Mercredi - Dimanche: 10h30 - 20h00</div>
             <div data-i18n="footer_hours_weekend">Fermé: Lundi &amp; Mardi</div>
@@ -1421,7 +1889,7 @@
         </div>
 
         <div>
-          <h4 class="footer-title" data-i18n="footer_contact">Visiter &amp; Contact</h4>
+          <h2 class="footer-title" data-i18n="footer_contact">Visiter &amp; Contact</h2>
           <div class="contact-info-list">
             <div class="contact-info-item">
               <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer" data-i18n="footer_address">5918 Avenue Auteuil, Brossard, QC J4Z 1N2, Canada</a>
@@ -1436,11 +1904,12 @@
         </div>
 
         <div>
-          <h4 class="footer-title" data-i18n="footer_explore">Découvrir</h4>
+          <h2 class="footer-title" data-i18n="footer_explore">Découvrir</h2>
           <div class="footer-links">
             <a href="#home" class="footer-link" onclick="navigateToView('home'); return false;" data-i18n="nav_home">Accueil</a>
-            <a href="/menu" class="footer-link">Menu &amp; Prix</a>
-            <a href="/desserts" class="footer-link">Desserts &amp; Chè</a>
+            <a href="/menu" class="footer-link">Menu &amp; Prix (40 plats)</a>
+            <a href="/desserts" class="footer-link">Desserts Brossard (16)</a>
+            <a href="/goi-bo" class="footer-link">Guide Gỏi Bò (28s)</a>
             <a href="#catering" class="footer-link" onclick="navigateToView('catering'); return false;" data-i18n="nav_catering">Traiteur</a>
             <a href="#gallery" class="footer-link" onclick="navigateToView('gallery'); return false;" data-i18n="nav_gallery">Galerie</a>
             <a href="#visit" class="footer-link" onclick="navigateToView('visit'); return false;" data-i18n="nav_visit">Visiter</a>
@@ -1727,8 +2196,8 @@
   </dialog>
 
   <!-- Scripts: translations -> menu-data -> main -->
-  <script src="js/translations.js?v=20261201a"></script>
-  <script src="js/menu-data.js?v=20261127f"></script>
-  <script src="js/main.js?v=20261201a"></script>
+  <script src="js/translations.js?v=20261207a"></script>
+  <script src="js/menu-data.js?v=20261207a"></script>
+  <script src="js/main.js?v=20261207a"></script>
 </body>
 </html>
