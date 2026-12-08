@@ -814,16 +814,15 @@
                 <video
                   id="hero-cinema-video"
                   class="dz-hero-video"
-                  autoplay
                   muted
                   loop
                   playsinline
-                  preload="metadata"
-                  width="1200"
-                  height="990"
+                  preload="none"
+                  width="960"
+                  height="792"
                   poster="assets/images/hero-cinema-poster.jpg"
                 >
-                  <source src="assets/videos/patisseriedzung-hero-cinema.mp4" type="video/mp4" />
+                  <source data-src="assets/videos/patisseriedzung-hero-cinema.mp4" type="video/mp4" />
                 </video>
               </div>
 
@@ -2062,12 +2061,12 @@
           controls
           loop
           playsinline
-          preload="metadata"
-          width="1200"
-          height="990"
+          preload="none"
+          width="960"
+          height="792"
           poster="assets/images/hero-cinema-poster.jpg"
         >
-          <source src="assets/videos/patisseriedzung-hero-cinema.mp4" type="video/mp4" />
+          <source data-src="assets/videos/patisseriedzung-hero-cinema.mp4" type="video/mp4" />
         </video>
       </div>
 
@@ -2196,8 +2195,8 @@
   </dialog>
 
   <!-- Scripts: translations -> menu-data -> main -->
-  <script src="js/translations.js?v=20261207a"></script>
-  <script src="js/menu-data.js?v=20261208b"></script>
-  <script src="js/main.js?v=20261208b"></script>
+  <script src="js/translations.js?v=20261208b" defer></script>
+  <script src="js/menu-data.js?v=20261208b" defer></script>
+  <script src="js/main.js?v=20261208b" defer></script>
 </body>
 </html>

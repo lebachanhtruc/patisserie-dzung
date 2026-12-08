@@ -1351,14 +1351,46 @@ function initHeroCinema() {
 
   if (!heroVideo) return;
 
-  // Ensure muted inline autoplay reliably starts on mobile Safari & Chromium
+  function hydrateVideoSrc(videoEl) {
+    if (!videoEl || videoEl.dataset.hydrated === '1') return;
+    const sources = videoEl.querySelectorAll('source[data-src]');
+    let updated = false;
+    sources.forEach((srcEl) => {
+      if (!srcEl.getAttribute('src') && srcEl.dataset.src) {
+        srcEl.setAttribute('src', srcEl.dataset.src);
+        updated = true;
+      }
+    });
+    if (updated) {
+      videoEl.preload = 'auto';
+      videoEl.load();
+    }
+    videoEl.dataset.hydrated = '1';
+  }
+
+  // Defer hero MP4 download until after window load / first interaction to keep LCP fast on Slow 4G
   heroVideo.muted = true;
   heroVideo.playsInline = true;
-  const playPromise = heroVideo.play();
-  if (playPromise && typeof playPromise.catch === 'function') {
-    playPromise.catch(() => {
-      // Autoplay blocked cleanly falls back to the frame-0 crisp poster image
-    });
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  const startDeferredHero = () => {
+    if (reducedMotion || saveData) return;
+    hydrateVideoSrc(heroVideo);
+    const playPromise = heroVideo.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+  };
+  if (document.readyState === 'complete') {
+    window.setTimeout(startDeferredHero, 1400);
+  } else {
+    window.addEventListener('load', () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(() => window.setTimeout(startDeferredHero, 900), { timeout: 2200 });
+      } else {
+        window.setTimeout(startDeferredHero, 1400);
+      }
+    }, { once: true });
   }
 
   syncHeroCinemaUI(currentLang);
@@ -1366,6 +1398,7 @@ function initHeroCinema() {
   if (soundBtn) {
     soundBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      hydrateVideoSrc(heroVideo);
       heroVideo.muted = !heroVideo.muted;
       if (heroVideo.paused) {
         heroVideo.play().catch(() => {});
@@ -1379,6 +1412,7 @@ function initHeroCinema() {
       e.stopPropagation();
       const targetTime = Number.isFinite(heroVideo.currentTime) ? heroVideo.currentTime : 0;
       heroVideo.pause();
+      hydrateVideoSrc(modalVideo);
 
       modalVideo.muted = false;
       try {

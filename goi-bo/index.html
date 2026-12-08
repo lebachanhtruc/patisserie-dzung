@@ -64,11 +64,10 @@
     ]
   }
   </script>
+  <link rel="preload" as="image" href="/assets/images/goi-bo-khoai-mon-huong-dan-poster.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=optional" rel="stylesheet" />
 
   <!-- Google Analytics 4 (GA4) + Consent Mode v2 (Québec Law 25) -->
   <script>
@@ -411,12 +410,12 @@
         class="tutorial-video"
         controls
         playsinline
-        preload="metadata"
-        width="720"
-        height="900"
+        preload="none"
+        width="640"
+        height="800"
         poster="/assets/images/goi-bo-khoai-mon-huong-dan-poster.jpg"
       >
-        <source src="/assets/videos/goi-bo-khoai-mon-huong-dan.mp4" type="video/mp4" />
+        <source data-src="/assets/videos/goi-bo-khoai-mon-huong-dan.mp4" type="video/mp4" />
       </video>
       <button type="button" class="play-cta-btn" id="guide-play-btn">
         ▶ Phát Video Hướng Dẫn · Lire la Vidéo · Play (28s)
@@ -480,7 +479,19 @@
           : '▶ Phát Video Hướng Dẫn · Lire la Vidéo · Play (28s)';
       }
 
+      function ensureGuideSrc() {
+        var s = video.querySelector('source[data-src]');
+        if (s && !s.getAttribute('src')) {
+          s.setAttribute('src', s.getAttribute('data-src'));
+          video.preload = 'auto';
+          video.load();
+        }
+      }
+
+      video.addEventListener('pointerdown', ensureGuideSrc, { once: true });
+
       btn.addEventListener('click', function () {
+        ensureGuideSrc();
         if (video.paused || video.ended) {
           video.muted = false;
           video.play().catch(function () {});
