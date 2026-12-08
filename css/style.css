@@ -904,9 +904,9 @@ h4:focus,
 }
 
 .dz-ticker-item.live-store-status.is-closed {
-  background: rgba(196, 43, 28, 0.12);
-  border-color: rgba(196, 43, 28, 0.3);
-  color: var(--red-chili);
+  background: rgba(252, 248, 240, 0.94);
+  border-color: rgba(136, 27, 27, 0.4);
+  color: #881B1B;
 }
 
 .dz-ticker-dot {
