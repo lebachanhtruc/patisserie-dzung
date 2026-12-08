@@ -278,25 +278,25 @@ const MENU_ITEMS = [
       zh: '🔥 特色热菜 · 新品'
     },
     name: {
-      fr: 'Maïs Sauté au Beurre, Crevettes Séchées & Couennes Croustillantes',
-      vi: 'Bắp Xào Bơ Tép Khô & Da Heo Giòn',
-      en: 'Sizzling Saigon Butter Corn & Crispy Pork Rinds',
-      zh: '西贡黄油虾米脆猪皮炒玉米'
+      fr: 'Maïs Sauté au Beurre, Crevettes Séchées & Œuf Salé',
+      vi: 'Bắp Xào Bơ Tôm Khô Trứng Muối',
+      en: 'Buttered Stir-Fried Corn with Dried Shrimp & Salted Egg',
+      zh: '黄油咸蛋黄虾米炒玉米'
     },
     desc: {
-      fr: "Un grand classique de la street food de Saigon préparé chaud à la commande : maïs doux doré au wok avec beurre parfumé à l'ail, crevettes séchées savoureuses, ciboulette fraîche et généreux topping de couennes de porc soufflées ultra-croustillantes — servi avec notre sauce saté maison légèrement pimentée. Pas besoin de réserver 24h à l'avance (~15 min de préparation chaude sur place).",
-      vi: 'Hương vị đường phố Sài Gòn nóng hổi giữa lòng Brossard : từng hạt bắp Mỹ ngọt dẻo xào thơm lừng cùng bơ tỏi béo ngậy, quyện tép khô rang đậm vị, hành lá xanh tươi và topping da heo nổ giòn rụm, ăn kèm chén sốt sa tế nhà làm cay nhẹ cực cuốn. Không cần đặt trước 24h — gọi tại tiệm xào nóng ~15 phút (khuyên gọi đặt trước 1 tiếng).',
-      en: 'A true Saigon street-food favorite freshly wok-tossed to warm perfection: sweet golden corn glazed in fragrant garlic butter with savory dried shrimp, crisp green scallions, crunchy puffed pork rinds, and a side of house-made chili saté sauce. No 24h pre-order required (~15 min freshly wok-tossed when ordered in-store).',
-      zh: '地道西贡街头热食，鲜甜玉米粒搭配浓香蒜蓉黄油、鲜味虾米、翠绿葱花与现炸香脆猪皮碎，淋上秘制微辣沙茶酱。无需提前 24 小时预订，到店下单现炒约 15 分钟出锅（建议提前约 1 小时致电预订免久等）。'
+      fr: "Spécialité de rue vietnamienne ultra-gourmande composée de grains de maïs sucré généreusement sautés au beurre parfumé, enrobés d'une sauce onctueuse au jaune d'œuf salé et garnis de crevettes séchées savoureuses, d'oignons verts et d'échalotes frites croustillantes. Ingrédients : maïs sucré, beurre parfumé, jaune d'œuf salé, crevettes séchées, oignons verts et échalotes frites. Pas besoin de réserver 24h à l'avance (~15 min de préparation chaude sur place).",
+      vi: 'Món ăn vặt đậm chất đường phố Việt Nam với hạt bắp Mỹ giòn ngọt xào đẫm bơ thơm béo, áo đều lớp sốt trứng muối mặn bùi, kết hợp cùng tôm khô đậm đà, hành lá tươi và hành phi giòn rụm (không da heo). Thành phần gồm bắp ngọt, bơ thơm béo, trứng muối, tôm khô, hành lá và hành phi giòn. Không cần đặt trước 24h — gọi tại tiệm xào nóng ~15 phút (khuyên gọi đặt trước 1 tiếng).',
+      en: 'An irresistible Vietnamese street-food favorite featuring sweet corn kernels generously stir-fried in rich, fragrant butter, coated in a creamy salted egg yolk sauce, and tossed with savory dried shrimp, fresh green onions, and crispy fried shallots (pork-free). Ingredients: sweet corn kernels, rich butter, salted egg yolk, dried shrimp, green onions, and crispy fried shallots. No 24h pre-order required (~15 min freshly cooked when ordered in-store).',
+      zh: '香气四溢的越南人气街头小吃，清甜爽脆的玉米粒以浓郁香醇的黄油大火翻炒，均匀裹上绵密沙香的咸蛋黄酱，搭配咸鲜虾米、新鲜葱花与酥脆红葱酥（不含猪肉/猪皮）。成分：甜玉米粒、香浓黄油、咸蛋黄、虾米、葱花和酥脆红葱酥。无需提前 24 小时预订，到店下单现炒约 15 分钟出锅。'
     },
     tags: {
-      fr: ['12$ · Plat Chaud', 'Prêt en ~15 min', 'Sans Arachides'],
-      vi: ['12$ · Món Nóng', 'Xào Nóng 15 Phút', 'Không Đậu Phộng'],
-      en: ['$12 · Hot Dish', 'Fresh ~15 Min', 'Peanut-Free'],
-      zh: ['12$ · 热食', '现炒约15分钟', '无花生']
+      fr: ['12$ · Plat Chaud', 'Prêt en ~15 min', 'Sans Porc'],
+      vi: ['12$ · Món Nóng', 'Xào Nóng 15 Phút', 'Không Thịt Heo'],
+      en: ['$12 · Hot Dish', 'Fresh ~15 Min', 'Pork-Free'],
+      zh: ['12$ · 热食', '现炒约15分钟', '无猪肉']
     },
-    allergens: ['dairy', 'shellfish', 'pork', 'spicy'],
-    dietary: ['peanut_free_recipe'],
+    allergens: ['dairy', 'egg', 'shellfish'],
+    dietary: ['peanut_free_recipe', 'pork_free'],
     portion: {
       fr: 'Boîte chaude généreuse',
       vi: 'Hộp lớn nóng hổi',
@@ -304,10 +304,10 @@ const MENU_ITEMS = [
       zh: '热腾腾大份装'
     },
     customNote: {
-      fr: 'Sans précommande 24h : préparé chaud en ~15 min sur place. Conseil : appelez le (514) 880-8388 ~1 h avant pour récupérer chaud sans attente ! Recette sans arachides.',
-      vi: 'Không cần đặt trước 24h : ghé tiệm gọi món xào nóng mất ~15 phút. Khuyên bạn nên gọi (514) 880-8388 hoặc inbox IG @patisseriedzung đặt trước ~1 tiếng để lấy nóng liền khỏi chờ ! Công thức không đậu phộng.',
-      en: 'No 24h pre-order required: freshly cooked in ~15 min at the shop. Tip: call (514) 880-8388 ~1 hour ahead for zero-wait pickup! Peanut-free recipe.',
-      zh: '无需提前 24 小时预订：到店下单现炒约需 15 分钟。建议提前约 1 小时致电 (514) 880-8388 预约取餐免久等！配方不含花生。'
+      fr: 'Sans précommande 24h : préparé chaud en ~15 min sur place. Conseil : appelez le (514) 880-8388 ~1 h avant pour récupérer chaud sans attente ! Recette sans porc & sans arachides.',
+      vi: 'Không cần đặt trước 24h : ghé tiệm gọi món xào nóng mất ~15 phút. Khuyên bạn nên gọi (514) 880-8388 hoặc inbox IG @patisseriedzung đặt trước ~1 tiếng để lấy nóng liền khỏi chờ ! Công thức không da heo / không thịt heo & không đậu phộng.',
+      en: 'No 24h pre-order required: freshly cooked in ~15 min at the shop. Tip: call (514) 880-8388 ~1 hour ahead for zero-wait pickup! Pork-free & peanut-free recipe.',
+      zh: '无需提前 24 小时预订：到店下单现炒约需 15 分钟。建议提前约 1 小时致电 (514) 880-8388 预约取餐免久等！配方不含猪肉及花生。'
     },
     videoReel: 'gal-reel-bap-xao',
     image: 'assets/images/menu-hot-bap-xao.jpg'

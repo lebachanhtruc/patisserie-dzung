@@ -194,16 +194,16 @@ const GALLERY_ITEMS = [
       zh: '🎬 20秒短视频 · 12$ · 热食'
     },
     title: {
-      fr: 'Maïs Sauté Beurre, Crevettes Séchées & Couennes Dorées (12$)',
-      vi: 'Bắp Xào Bơ Tép Khô & Da Heo Giòn (12$)',
-      en: 'Sizzling Saigon Butter Corn & Crispy Pork Rinds ($12)',
-      zh: '西贡黄油虾米脆猪皮炒玉米（12$）'
+      fr: 'Maïs Sauté au Beurre, Crevettes Séchées & Œuf Salé (12$)',
+      vi: 'Bắp Xào Bơ Tôm Khô Trứng Muối (12$)',
+      en: 'Buttered Stir-Fried Corn with Dried Shrimp & Salted Egg ($12)',
+      zh: '黄油咸蛋黄虾米炒玉米（12$）'
     },
     desc: {
-      fr: 'Vidéo 9:16 (FR / EN) · 12$ : maïs doux doré au wok avec beurre à l’ail, crevettes séchées, ciboulette, couennes de porc croustillantes et sauce saté maison. Préparé chaud en ~15 min (appelez ~1 h avant pour éviter l’attente).',
-      vi: 'Video dọc 9:16 (FR / EN) · 12$ : bắp Mỹ xào bơ tỏi thơm ngậy, tép khô rang, hành lá, da heo nổ giòn rụm và sốt sa tế nhà làm. Xào nóng trong ~15 phút tại tiệm (khuyên gọi đặt trước ~1 tiếng).',
-      en: 'Vertical 9:16 reel (FR / EN) · $12: sweet golden corn wok-tossed in garlic butter with dried shrimp, scallions, crunchy puffed pork rinds, and house chili saté. Cooked fresh hot in ~15 min (1h call-ahead recommended).',
-      zh: '竖版 9:16 短视频 (FR / EN) · 12$：蒜蓉黄油大火现炒玉米粒，配虾米、葱花、酥脆猪皮与秘制微辣沙茶酱。到店现炒约 15 分钟（建议提前 1 小时致电预订）。'
+      fr: 'Vidéo 9:16 (FR / EN) · 12$ : grains de maïs sucré sautés au beurre parfumé, sauce onctueuse au jaune d’œuf salé, crevettes séchées, oignons verts et échalotes frites croustillantes (sans porc). Préparé chaud en ~15 min (appelez ~1 h avant).',
+      vi: 'Video dọc 9:16 (FR / EN) · 12$ : bắp Mỹ ngọt xào đẫm bơ thơm béo, áo sốt trứng muối mặn bùi, tôm khô, hành lá và hành phi giòn (không da heo). Xào nóng trong ~15 phút tại tiệm (khuyên gọi đặt trước ~1 tiếng).',
+      en: 'Vertical 9:16 reel (FR / EN) · $12: sweet corn stir-fried in rich butter, creamy salted egg yolk sauce, dried shrimp, green onions, and crispy fried shallots (pork-free). Cooked fresh hot in ~15 min (1h call-ahead recommended).',
+      zh: '竖版 9:16 短视频 (FR / EN) · 12$：香浓黄油翻炒甜玉米粒，裹上绵密咸蛋黄酱，配鲜香虾米、葱花与酥脆红葱酥（不含猪肉）。到店现炒约 15 分钟（建议提前 1 小时致电预订）。'
     }
   },
   {
@@ -1540,7 +1540,7 @@ function buildDishMetaHtml(item) {
 function renderBapXaoAllergens() {
   const container = document.getElementById('bap-xao-allergens');
   if (!container) return;
-  container.innerHTML = buildAllergenChipsHtml(['dairy', 'shellfish', 'pork', 'spicy'], []);
+  container.innerHTML = buildAllergenChipsHtml(['dairy', 'egg', 'shellfish'], ['pork_free']);
 }
 
 let lazyMediaObserver = null;

@@ -75,8 +75,12 @@
   </url>
   <url>
     <loc>https://www.patisseriedzung.ca/goi-bo</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.patisseriedzung.ca/assets/images/goi-bo-khoai-mon-huong-dan-poster.jpg</image:loc>
+      <image:title>Gỏi Bò Khoai Môn — Guide Vidéo 3 Étapes Pâtisserie Dzung Brossard</image:title>
+    </image:image>
   </url>
 </urlset>
