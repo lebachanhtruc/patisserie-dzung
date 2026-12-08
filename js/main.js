@@ -156,8 +156,8 @@ const GALLERY_ITEMS = [
     id: 'gal-reel-bltm',
     type: 'video',
     category: 'videos',
-    src: 'assets/videos/banh-bong-lan-trung-muoi-reel.mp4',
-    poster: 'assets/images/banh-bong-lan-trung-muoi-reel-poster.jpg',
+    src: 'assets/videos/banh-bong-lan-trung-muoi-reel.mp4?v=20261208b',
+    poster: 'assets/images/banh-bong-lan-trung-muoi-reel-poster.jpg?v=20261208b',
     width: 720,
     height: 1280,
     badge: {
@@ -177,6 +177,33 @@ const GALLERY_ITEMS = [
       vi: 'Video dọc 9:16 · 20$ / hộp : cốt bánh bông lan nướng mới mềm mịn, phủ tràn sốt dầu trứng phô mai béo ngậy, chà bông heo tơi sợi và trứng muối hoàng kim. Vui lòng đặt trước 1 ngày hoặc gọi trước (514) 880-8388 để hỏi xem tiệm có sẵn không nhé!',
       en: 'Vertical 9:16 reel · $20 / box: freshly baked pillowy vanilla sponge topped with rich egg-yolk & cheese glaze, savory pork floss, and golden salted egg yolks. Please pre-order 1 day ahead or call (514) 880-8388 to check same-day availability!',
       zh: '竖版 9:16 短视频 · 20$ / 盒：现烤松软海绵蛋糕，淋满秘制蛋黄芝士酱，铺满蓬松猪肉松与金黄咸蛋黄。请提前 1 天预订，或致电 (514) 880-8388 询问当天现货！'
+    }
+  },
+  {
+    id: 'gal-reel-bap-xao',
+    type: 'video',
+    category: 'videos',
+    src: 'assets/videos/bap-xao-reel.mp4?v=20261208b',
+    poster: 'assets/images/bap-xao-reel-poster.jpg?v=20261208b',
+    width: 720,
+    height: 1280,
+    badge: {
+      fr: '🔥 Plat Chaud · Reel 20s · 12$',
+      vi: '🔥 Món Nóng · Reel 20s · 12$',
+      en: '🔥 Hot Dish · 20s Reel · $12',
+      zh: '🔥 特色热食 · 20秒视频 · 12$'
+    },
+    title: {
+      fr: 'Maïs Sauté au Beurre, Crevettes Séchées & Œuf Salé (12$)',
+      vi: 'Bắp Xào Bơ Tôm Khô Trứng Muối (12$)',
+      en: 'Buttered Stir-Fried Corn with Dried Shrimp & Salted Egg ($12)',
+      zh: '黄油咸蛋黄虾米炒玉米（12$）'
+    },
+    desc: {
+      fr: 'Vidéo 9:16 (20s) · 12$ : grains de maïs sucré sautés au beurre parfumé, sauce onctueuse au jaune d’œuf salé, crevettes séchées, oignons verts et échalotes frites (sans porc / sans couennes). Préparé chaud en ~15 min sur place — sans précommande 24h.',
+      vi: 'Video dọc 9:16 (20s) · 12$ : bắp Mỹ ngọt xào đẫm bơ thơm béo, áo sốt trứng muối mặn bùi, tôm khô, hành lá và hành phi giòn (không da heo / không tóp mỡ). Xào nóng ~15 phút tại tiệm — không cần đặt trước 24h.',
+      en: 'Vertical 9:16 reel (20s) · $12: sweet corn stir-fried in rich butter, creamy salted egg yolk sauce, dried shrimp, green onions, and crispy fried shallots (pork-free). Freshly wok-tossed hot in ~15 min — no 24h pre-order required.',
+      zh: '竖版 9:16 短视频 (20秒) · 12$：香浓黄油翻炒甜玉米粒，裹上绵密咸蛋黄酱，配鲜香虾米、葱花与酥脆红葱酥（不含猪肉/猪皮）。到店现炒约 15 分钟，无需提前 24 小时预订。'
     }
   },
   {

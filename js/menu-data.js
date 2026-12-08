@@ -309,7 +309,8 @@ const MENU_ITEMS = [
       en: 'No 24h pre-order required: freshly cooked in ~15 min at the shop. Tip: call (514) 880-8388 ~1 hour ahead for zero-wait pickup! Pork-free & peanut-free recipe.',
       zh: '无需提前 24 小时预订：到店下单现炒约需 15 分钟。建议提前约 1 小时致电 (514) 880-8388 预约取餐免久等！配方不含猪肉及花生。'
     },
-    image: 'assets/images/menu-hot-bap-xao.jpg'
+    image: 'assets/images/menu-hot-bap-xao.jpg',
+    videoReel: 'gal-reel-bap-xao'
   },
 
   // 🍽️ MÓN ĂN BÀN TIỆC VIỆT NAM (PLATS DE FÊTE VN - 2 MÓN ĐẶC BIỆT)
