@@ -704,7 +704,7 @@
   </script>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20261212a" />
+  <link rel="stylesheet" href="css/style.css?v=20261212b" />
 </head>
 <body>
 
@@ -2143,41 +2143,254 @@
 
   <!-- ==========================================================================
        MODAL 5: HOLIDAY 2026-2027 OPEN HOURS & CATERING POSTER POP-UP
+       (Widescreen Editorial Poster on Desktop · Compact Adaptive Poster on Mobile)
        (Auto-shows once per session on Homepage · Auto-expires after 2027-01-01)
        ========================================================================== -->
   <dialog id="holiday-poster-modal" class="holiday-dialog" closedby="any" aria-labelledby="holiday-modal-title">
     <div class="holiday-modal-card">
-      <h2 id="holiday-modal-title" class="sr-only" data-i18n="holiday_modal_title">
-        Ouvert pour les Fêtes (24, 25, 26, 31 Déc &amp; 01 Jan) — Menu Traiteur des Fêtes Pâtisserie Dzung
-      </h2>
+      <div class="holiday-frame-inner" aria-hidden="true"></div>
+
+      <!-- Festive Christmas Frame Decor: Top Fairy Garland + Corner Pine, Holly & Hanging Ornaments -->
+      <svg class="holiday-garland-arc" viewBox="0 0 960 44" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="dz-fairy-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF5D6" stop-opacity="1"/>
+            <stop offset="45%" stop-color="#F2BF5E" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#E8B858" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path d="M 74 8 Q 280 28 480 12 Q 680 28 886 8" fill="none" stroke="#E8B858" stroke-width="1.25" stroke-opacity="0.58"/>
+        <!-- Warm holiday fairy lights along top garland -->
+        <g>
+          <circle cx="176" cy="17" r="7" fill="url(#dz-fairy-glow)"/><circle cx="176" cy="17" r="2.1" fill="#FFF7DD"/>
+          <circle cx="284" cy="20" r="7.5" fill="url(#dz-fairy-glow)"/><circle cx="284" cy="20" r="2.2" fill="#FFF7DD"/>
+          <circle cx="384" cy="17" r="6.5" fill="url(#dz-fairy-glow)"/><circle cx="384" cy="17" r="2" fill="#F25C46"/>
+          <circle cx="480" cy="12" r="9" fill="url(#dz-fairy-glow)"/>
+          <path d="M 480 3 L 482.6 10.2 L 490 12.8 L 482.6 15.4 L 480 22.6 L 477.4 15.4 L 470 12.8 L 477.4 10.2 Z" fill="#FFF2C6"/>
+          <circle cx="576" cy="17" r="6.5" fill="url(#dz-fairy-glow)"/><circle cx="576" cy="17" r="2" fill="#F25C46"/>
+          <circle cx="676" cy="20" r="7.5" fill="url(#dz-fairy-glow)"/><circle cx="676" cy="20" r="2.2" fill="#FFF7DD"/>
+          <circle cx="784" cy="17" r="7" fill="url(#dz-fairy-glow)"/><circle cx="784" cy="17" r="2.1" fill="#FFF7DD"/>
+        </g>
+      </svg>
+
+      <!-- Top-Left Christmas Pine Branch, Holly Berries & Baubles -->
+      <svg class="holiday-corner-svg is-tl" viewBox="0 0 116 116" aria-hidden="true">
+        <defs>
+          <radialGradient id="dz-orn-red-l" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#F5725A"/>
+            <stop offset="52%" stop-color="#BF3020"/>
+            <stop offset="100%" stop-color="#6B130B"/>
+          </radialGradient>
+          <radialGradient id="dz-orn-gold-l" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFF3CA"/>
+            <stop offset="52%" stop-color="#E5AE44"/>
+            <stop offset="100%" stop-color="#9A6818"/>
+          </radialGradient>
+        </defs>
+        <path d="M 8 10 C 32 8, 60 12, 88 22" fill="none" stroke="#2D7E55" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M 10 12 C 14 36, 20 62, 32 90" fill="none" stroke="#226643" stroke-width="4" stroke-linecap="round"/>
+        <g stroke="#3EA16E" stroke-width="2" stroke-linecap="round" opacity="0.92">
+          <line x1="22" y1="10" x2="36" y2="1"/><line x1="38" y1="11" x2="54" y2="2"/>
+          <line x1="56" y1="14" x2="72" y2="5"/><line x1="70" y1="18" x2="86" y2="11"/>
+          <line x1="30" y1="16" x2="46" y2="25"/><line x1="48" y1="19" x2="64" y2="29"/>
+          <line x1="12" y1="28" x2="2" y2="42"/><line x1="16" y1="46" x2="4" y2="62"/>
+          <line x1="22" y1="64" x2="10" y2="80"/><line x1="20" y1="44" x2="34" y2="52"/>
+        </g>
+        <!-- Holly leaves & red berries -->
+        <path d="M 16 17 C 28 6, 46 10, 42 23 C 32 27, 21 26, 16 17 Z" fill="#1E6B45" stroke="#E8B858" stroke-width="0.9" stroke-opacity="0.6"/>
+        <path d="M 14 21 C 4 33, 8 49, 20 47 C 26 38, 25 27, 14 21 Z" fill="#175436" stroke="#E8B858" stroke-width="0.9" stroke-opacity="0.6"/>
+        <circle cx="19" cy="19" r="4.6" fill="url(#dz-orn-red-l)"/>
+        <circle cx="27" cy="22" r="4.2" fill="url(#dz-orn-red-l)"/>
+        <circle cx="21" cy="27" r="4" fill="url(#dz-orn-red-l)"/>
+        <!-- Hanging Crimson & Gold Baubles tucked neatly in outer margin -->
+        <line x1="44" y1="19" x2="44" y2="48" stroke="#F7DEA0" stroke-width="1.15" opacity="0.85"/>
+        <rect x="40" y="45" width="8" height="4.5" rx="1.4" fill="#F7DEA0"/>
+        <circle cx="44" cy="60" r="11.5" fill="url(#dz-orn-red-l)" stroke="#F7DEA0" stroke-width="1" stroke-opacity="0.72"/>
+        <path d="M 34.5 60 Q 44 65 53.5 60" fill="none" stroke="#F7DEA0" stroke-width="1" stroke-opacity="0.72"/>
+        <circle cx="40.5" cy="55.5" r="2.2" fill="#FFFFFF" opacity="0.34"/>
+
+        <line x1="18" y1="54" x2="18" y2="68" stroke="#F7DEA0" stroke-width="1.05" opacity="0.8"/>
+        <rect x="15" y="66" width="6" height="3.6" rx="1.2" fill="#FFF0C2"/>
+        <circle cx="18" cy="76" r="7.5" fill="url(#dz-orn-gold-l)" stroke="#FFF0C2" stroke-width="0.85" stroke-opacity="0.75"/>
+      </svg>
+
+      <!-- Top-Right Christmas Pine Branch, Holly Berries & Baubles (Mirrored) -->
+      <svg class="holiday-corner-svg is-tr" viewBox="0 0 116 116" aria-hidden="true">
+        <defs>
+          <radialGradient id="dz-orn-red-r" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#F5725A"/>
+            <stop offset="52%" stop-color="#BF3020"/>
+            <stop offset="100%" stop-color="#6B130B"/>
+          </radialGradient>
+          <radialGradient id="dz-orn-gold-r" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFF3CA"/>
+            <stop offset="52%" stop-color="#E5AE44"/>
+            <stop offset="100%" stop-color="#9A6818"/>
+          </radialGradient>
+        </defs>
+        <g transform="translate(116, 0) scale(-1, 1)">
+          <path d="M 8 10 C 32 8, 60 12, 88 22" fill="none" stroke="#2D7E55" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M 10 12 C 14 36, 20 62, 32 90" fill="none" stroke="#226643" stroke-width="4" stroke-linecap="round"/>
+          <g stroke="#3EA16E" stroke-width="2" stroke-linecap="round" opacity="0.92">
+            <line x1="22" y1="10" x2="36" y2="1"/><line x1="38" y1="11" x2="54" y2="2"/>
+            <line x1="56" y1="14" x2="72" y2="5"/><line x1="70" y1="18" x2="86" y2="11"/>
+            <line x1="30" y1="16" x2="46" y2="25"/><line x1="48" y1="19" x2="64" y2="29"/>
+            <line x1="12" y1="28" x2="2" y2="42"/><line x1="16" y1="46" x2="4" y2="62"/>
+            <line x1="22" y1="64" x2="10" y2="80"/><line x1="20" y1="44" x2="34" y2="52"/>
+          </g>
+          <path d="M 16 17 C 28 6, 46 10, 42 23 C 32 27, 21 26, 16 17 Z" fill="#1E6B45" stroke="#E8B858" stroke-width="0.9" stroke-opacity="0.6"/>
+          <path d="M 14 21 C 4 33, 8 49, 20 47 C 26 38, 25 27, 14 21 Z" fill="#175436" stroke="#E8B858" stroke-width="0.9" stroke-opacity="0.6"/>
+          <circle cx="19" cy="19" r="4.6" fill="url(#dz-orn-red-r)"/>
+          <circle cx="27" cy="22" r="4.2" fill="url(#dz-orn-red-r)"/>
+          <circle cx="21" cy="27" r="4" fill="url(#dz-orn-red-r)"/>
+          <!-- Hanging Gold & Crimson Baubles -->
+          <line x1="44" y1="19" x2="44" y2="48" stroke="#F7DEA0" stroke-width="1.15" opacity="0.85"/>
+          <rect x="40" y="45" width="8" height="4.5" rx="1.4" fill="#FFF0C2"/>
+          <circle cx="44" cy="60" r="11.5" fill="url(#dz-orn-gold-r)" stroke="#FFF0C2" stroke-width="1" stroke-opacity="0.76"/>
+          <circle cx="40.5" cy="55.5" r="2.2" fill="#FFFFFF" opacity="0.4"/>
+
+          <line x1="18" y1="54" x2="18" y2="68" stroke="#F7DEA0" stroke-width="1.05" opacity="0.8"/>
+          <rect x="15" y="66" width="6" height="3.6" rx="1.2" fill="#F7DEA0"/>
+          <circle cx="18" cy="76" r="7.5" fill="url(#dz-orn-red-r)" stroke="#F7DEA0" stroke-width="0.85" stroke-opacity="0.72"/>
+        </g>
+      </svg>
+
+      <!-- Bottom-Left & Bottom-Right Subtle Holly Sprigs -->
+      <svg class="holiday-corner-bot is-bl" viewBox="0 0 56 56" aria-hidden="true">
+        <path d="M 10 46 C 14 32, 26 24, 38 28 C 34 40, 22 48, 10 46 Z" fill="#1E6B45" stroke="#E8B858" stroke-width="0.9" stroke-opacity="0.6"/>
+        <path d="M 14 44 C 24 38, 38 38, 48 46 C 36 52, 22 52, 14 44 Z" fill="#175436" stroke="#E8B858" stroke-width="0.9" stroke-opacity="0.6"/>
+        <circle cx="14" cy="43" r="3.6" fill="#C93A28"/><circle cx="21" cy="45" r="3.2" fill="#C93A28"/><circle cx="17" cy="38" r="3" fill="#E8B858"/>
+      </svg>
+      <svg class="holiday-corner-bot is-br" viewBox="0 0 56 56" aria-hidden="true">
+        <g transform="translate(56, 0) scale(-1, 1)">
+          <path d="M 10 46 C 14 32, 26 24, 38 28 C 34 40, 22 48, 10 46 Z" fill="#1E6B45" stroke="#E8B858" stroke-width="0.9" stroke-opacity="0.6"/>
+          <path d="M 14 44 C 24 38, 38 38, 48 46 C 36 52, 22 52, 14 44 Z" fill="#175436" stroke="#E8B858" stroke-width="0.9" stroke-opacity="0.6"/>
+          <circle cx="14" cy="43" r="3.6" fill="#C93A28"/><circle cx="21" cy="45" r="3.2" fill="#C93A28"/><circle cx="17" cy="38" r="3" fill="#E8B858"/>
+        </g>
+      </svg>
+
+      <!-- Top Header Strip: Official Logo + Festive Ribbon + Lang Switcher + Close -->
       <div class="holiday-modal-topbar">
-        <div class="holiday-lang-pills" role="group" aria-label="Choisir la langue">
-          <button type="button" class="holiday-lang-btn active" data-holiday-lang="fr">FR</button>
-          <button type="button" class="holiday-lang-btn" data-holiday-lang="vi">VI</button>
-          <button type="button" class="holiday-lang-btn" data-holiday-lang="en">EN</button>
-          <button type="button" class="holiday-lang-btn" data-holiday-lang="zh">中文</button>
+        <div class="holiday-brand-bar">
+          <img
+            class="holiday-brand-logo"
+            data-holiday-src="assets/images/logo-white-clean.png"
+            alt="Pâtisserie Dzung"
+            width="420"
+            height="180"
+            decoding="async"
+          />
+          <span class="holiday-ribbon-pill" data-i18n="holiday_ribbon">✦ JOYEUSES FÊTES · NOËL &amp; NOUVEL AN ✦</span>
         </div>
-        <button type="button" class="holiday-close-btn" id="close-holiday-modal-btn" aria-label="Fermer">&times;</button>
+        <div class="holiday-topbar-controls">
+          <div class="holiday-lang-pills" role="group" aria-label="Choisir la langue">
+            <button type="button" class="holiday-lang-btn active" data-holiday-lang="fr">FR</button>
+            <button type="button" class="holiday-lang-btn" data-holiday-lang="vi">VI</button>
+            <button type="button" class="holiday-lang-btn" data-holiday-lang="en">EN</button>
+            <button type="button" class="holiday-lang-btn" data-holiday-lang="zh">中文</button>
+          </div>
+          <button type="button" class="holiday-close-btn" id="close-holiday-modal-btn" aria-label="Fermer">&times;</button>
+        </div>
       </div>
 
-      <button type="button" class="holiday-poster-trigger" id="holiday-poster-cta-img" data-track="holiday_popup_poster_click" aria-label="Voir le Menu des Fêtes">
-        <img
-          id="holiday-poster-img"
-          class="holiday-poster-img"
-          alt="Pâtisserie Dzung — Ouvert 24, 25, 26, 31 Déc &amp; 01 Jan (10h30–20h00) · Menu Traiteur des Fêtes"
-          width="880"
-          height="1100"
-          decoding="async"
-        />
-      </button>
+      <!-- Main Widescreen Split Poster Body -->
+      <div class="holiday-split-grid">
+        <!-- LEFT COLUMN: Headline + 5 Open Dates + Catering Copy + Big CTAs -->
+        <div class="holiday-copy-col">
+          <header class="holiday-headline-wrap">
+            <h2 id="holiday-modal-title" class="holiday-main-title" data-i18n="holiday_headline">
+              OUVERT POUR LES FÊTES
+            </h2>
+            <p class="holiday-sub-title" data-i18n="holiday_subheadline">
+              Traiteur Festif, Menus Banquet &amp; Plats Sur Mesure
+            </p>
+          </header>
 
-      <div class="holiday-modal-actions">
-        <button type="button" class="btn-tactile btn-tactile-gold holiday-cta-primary" id="holiday-view-menu-btn" autofocus data-track="holiday_popup_catering_click" data-i18n="holiday_modal_cta">
-          ✦ VOIR LE MENU DES FÊTES &amp; COMMANDER ➔
-        </button>
-        <a href="tel:+15148808388" class="btn-tactile btn-tactile-ghost-light holiday-cta-call" data-track="holiday_popup_call_click" data-i18n="holiday_modal_call">
-          📞 (514) 880-8388
-        </a>
+          <!-- 5 Open Holiday Dates Strip -->
+          <div class="holiday-schedule-box">
+            <div class="holiday-dates-grid" id="holiday-dates-grid">
+              <div class="holiday-date-tile">
+                <span class="h-day" data-i18n="holiday_d1_day">JEU</span>
+                <strong class="h-num">24</strong>
+                <span class="h-mon" data-i18n="holiday_d1_mon">DÉC</span>
+              </div>
+              <div class="holiday-date-tile is-festive">
+                <span class="h-day" data-i18n="holiday_d2_day">VEN</span>
+                <strong class="h-num">25</strong>
+                <span class="h-mon" data-i18n="holiday_d2_mon">DÉC · NOËL</span>
+              </div>
+              <div class="holiday-date-tile">
+                <span class="h-day" data-i18n="holiday_d3_day">SAM</span>
+                <strong class="h-num">26</strong>
+                <span class="h-mon" data-i18n="holiday_d3_mon">DÉC</span>
+              </div>
+              <div class="holiday-date-tile">
+                <span class="h-day" data-i18n="holiday_d4_day">JEU</span>
+                <strong class="h-num">31</strong>
+                <span class="h-mon" data-i18n="holiday_d4_mon">DÉC</span>
+              </div>
+              <div class="holiday-date-tile is-festive">
+                <span class="h-day" data-i18n="holiday_d5_day">VEN</span>
+                <strong class="h-num">01</strong>
+                <span class="h-mon" data-i18n="holiday_d5_mon">JAN · AN</span>
+              </div>
+            </div>
+            <div class="holiday-hours-strip">
+              <span class="holiday-hours-dot" aria-hidden="true"></span>
+              <span data-i18n="holiday_hours_line">10h30 – 20h00 · Ouvert tous ces 5 jours fériés</span>
+            </div>
+          </div>
+
+          <!-- Catering Highlights -->
+          <div class="holiday-catering-panel">
+            <p class="holiday-catering-kicker" data-i18n="holiday_cat_kicker">✦ SERVICE TRAITEUR DES FÊTES</p>
+            <ul class="holiday-catering-bullets">
+              <li><span class="h-dia" aria-hidden="true">◆</span><span data-i18n="holiday_b1"><strong>3 Menus Banquet des Fêtes</strong> (tables de 10 · 5 services complets)</span></li>
+              <li><span class="h-dia" aria-hidden="true">◆</span><span data-i18n="holiday_b2"><strong>Tout plat sur demande :</strong> notre cuisine prépare vos envies, même hors menu</span></li>
+              <li><span class="h-dia" aria-hidden="true">◆</span><span data-i18n="holiday_b3"><strong>Commande à la carte :</strong> plats individuels ou échange libre entre les Sets</span></li>
+            </ul>
+          </div>
+
+          <!-- Primary & Phone CTAs -->
+          <div class="holiday-modal-actions">
+            <button type="button" class="btn-tactile btn-tactile-gold holiday-cta-primary" id="holiday-view-menu-btn" autofocus data-track="holiday_popup_catering_click" data-i18n="holiday_modal_cta">
+              ✦ VOIR LE MENU DES FÊTES &amp; COMMANDER ➔
+            </button>
+            <a href="tel:+15148808388" class="btn-tactile btn-tactile-ghost-light holiday-cta-call" data-track="holiday_popup_call_click" data-i18n="holiday_modal_call">
+              📞 (514) 880-8388
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Real Feast Photo Collage + Crisp Vector QR Plinth -->
+        <div class="holiday-visual-col">
+          <div class="holiday-collage-grid" id="holiday-poster-cta-img" role="button" tabindex="0" data-track="holiday_popup_poster_click" aria-label="Voir le Menu des Fêtes">
+            <figure class="holiday-dish-tile is-hero">
+              <img data-holiday-src="assets/images/holiday-ga-nuong-muoi-ot.webp" alt="Gà Nướng Muối Ớt" width="720" height="520" decoding="async" />
+              <figcaption data-i18n="holiday_dish_main">Poulet Grillé Sel Pimenté</figcaption>
+            </figure>
+            <figure class="holiday-dish-tile">
+              <img data-holiday-src="assets/images/menu-feast-goi-bo-khoai-mon.jpg" alt="Gỏi Bò Khoai Môn" width="960" height="720" decoding="async" />
+              <figcaption data-i18n="holiday_dish_left">Salade Bœuf &amp; Taro</figcaption>
+            </figure>
+            <figure class="holiday-dish-tile">
+              <img data-holiday-src="assets/images/menu-feast-lau-thai-tom-yum.jpg" alt="Lẩu Thái Tom-Yum" width="960" height="720" decoding="async" />
+              <figcaption data-i18n="holiday_dish_right">Fondue Tom-Yum</figcaption>
+            </figure>
+          </div>
+
+          <!-- Crisp Vector QR Plinth for Desktop Visitors Scanning on Mobile -->
+          <div class="holiday-qr-card">
+            <div class="holiday-qr-box">
+              <img data-holiday-src="assets/images/qr-le-ga4.svg" alt="QR Menu Tiệc Lễ patisseriedzung.ca/qr-le" width="104" height="104" decoding="async" />
+            </div>
+            <div class="holiday-qr-info">
+              <span class="holiday-qr-pill" data-i18n="holiday_qr_pill">SCANNEZ · MENU FÊTES</span>
+              <p class="holiday-qr-sub" data-i18n="holiday_qr_sub">Ouvrez le Menu des Fêtes sur votre téléphone</p>
+              <span class="holiday-qr-meta">patisseriedzung.ca/qr-le · 5918 Av. Auteuil, Brossard · ★ 4.9</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </dialog>
@@ -2247,8 +2460,8 @@
   </dialog>
 
   <!-- Scripts: translations -> menu-data -> main -->
-  <script src="js/translations.js?v=20261212a" defer></script>
+  <script src="js/translations.js?v=20261212b" defer></script>
   <script src="js/menu-data.js?v=20261208b" defer></script>
-  <script src="js/main.js?v=20261212a" defer></script>
+  <script src="js/main.js?v=20261212b" defer></script>
 </body>
 </html>

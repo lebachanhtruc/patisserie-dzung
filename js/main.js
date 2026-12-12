@@ -1034,18 +1034,6 @@ function isHolidayCampaignActive() {
 
 function syncHolidayPosterModalLang(lang) {
   const normalized = ['fr', 'vi', 'en', 'zh'].includes(lang) ? lang : 'fr';
-  const img = document.getElementById('holiday-poster-img');
-  if (img && img.dataset.loaded === '1') {
-    const targetSrc = `assets/images/holiday-2026-poster-${normalized}.webp?v=20261212a`;
-    if (img.getAttribute('src') !== targetSrc) {
-      img.setAttribute('src', targetSrc);
-    }
-    const t = (typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS[normalized]) || {};
-    if (t.holiday_poster_alt) {
-      img.setAttribute('alt', t.holiday_poster_alt);
-    }
-  }
-
   document.querySelectorAll('[data-holiday-lang]').forEach(btn => {
     if (btn.getAttribute('data-holiday-lang') === normalized) {
       btn.classList.add('active');
@@ -1053,6 +1041,17 @@ function syncHolidayPosterModalLang(lang) {
       btn.classList.remove('active');
     }
   });
+}
+
+function hydrateHolidayModalMedia(dialog) {
+  if (!dialog || dialog.dataset.mediaHydrated === '1') return;
+  dialog.querySelectorAll('img[data-holiday-src]').forEach(img => {
+    const src = img.getAttribute('data-holiday-src');
+    if (src) {
+      img.setAttribute('src', `${src}?v=20261212b`);
+    }
+  });
+  dialog.dataset.mediaHydrated = '1';
 }
 
 function initHolidayPosterModal() {
@@ -1070,7 +1069,6 @@ function initHolidayPosterModal() {
 
   if (!dialog) return;
 
-  const img = document.getElementById('holiday-poster-img');
   const closeBtn = document.getElementById('close-holiday-modal-btn');
   const posterTrigger = document.getElementById('holiday-poster-cta-img');
   const viewMenuBtn = document.getElementById('holiday-view-menu-btn');
@@ -1100,10 +1098,8 @@ function initHolidayPosterModal() {
 
   function openHolidayDialog() {
     if (!isHolidayCampaignActive() || typeof dialog.showModal !== 'function' || dialog.open) return;
-    if (img) {
-      img.dataset.loaded = '1';
-      syncHolidayPosterModalLang(currentLang);
-    }
+    hydrateHolidayModalMedia(dialog);
+    syncHolidayPosterModalLang(currentLang);
     markSeen();
     dialog.showModal();
     trackEvent('holiday_popup_view', {
@@ -1126,7 +1122,15 @@ function initHolidayPosterModal() {
   window.openHolidayPosterModal = openHolidayDialog;
 
   if (closeBtn) closeBtn.addEventListener('click', closeHolidayDialog);
-  if (posterTrigger) posterTrigger.addEventListener('click', goToHolidayCatering);
+  if (posterTrigger) {
+    posterTrigger.addEventListener('click', goToHolidayCatering);
+    posterTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        goToHolidayCatering();
+      }
+    });
+  }
   if (viewMenuBtn) viewMenuBtn.addEventListener('click', goToHolidayCatering);
 
   langBtns.forEach(btn => {
