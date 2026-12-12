@@ -313,7 +313,103 @@ const MENU_ITEMS = [
     videoReel: 'gal-reel-bap-xao'
   },
 
-  // 🍽️ MÓN ĂN BÀN TIỆC VIỆT NAM (PLATS DE FÊTE VN - 2 MÓN ĐẶC BIỆT)
+  // 🍽️ MÓN ĂN BÀN TIỆC VIỆT NAM (PLATS DE FÊTE VN - 3 MÓN ĐẶC BIỆT)
+  {
+    id: 'feast-ga-nuong-muoi-ot',
+    category: 'feast',
+    price: 80,
+    priceDisplay: {
+      fr: '80$',
+      vi: '80$',
+      en: '$80',
+      zh: '80$'
+    },
+    badge: 'new',
+    badgeText: {
+      fr: '🔥 Nouveau · Précommande 24h',
+      vi: '🔥 Món Mới · Đặt Trước 24h',
+      en: '🔥 New · 24h Pre-Order',
+      zh: '🔥 新品 · 提前24h预订'
+    },
+    name: {
+      fr: 'Gà Nướng Muối Ớt · Poulet Entier Grillé au Sel Pimenté',
+      vi: 'Gà Nướng Muối Ớt Nguyên Con',
+      en: 'Gà Nướng Muối Ớt · Chili-Salt Grilled Whole Chicken',
+      zh: '越式椒盐烤全鸡（Gà Nướng Muối Ớt）'
+    },
+    desc: {
+      fr: "Authentique spécialité rustique du Delta du Mékong ! Poulet entier mariné au sel pimenté parfumé et rôti jusqu'à obtenir une peau dorée croustillante et une chair tendre et juteuse. Servi complet avec concombre frais, coriandre vietnamienne (rau răm), sel piment-lime maison et votre choix d'accompagnement : riz gluant parfumé (xôi) ou 6 petits pains frits dorés (bánh bao chiên).",
+      vi: 'Hương vị Miền Tây đơn sơ, mộc mạc chuẩn bàn tiệc! Gà nguyên con tẩm ướp muối ớt đậm đà, nướng vàng ươm da giòn rụm, thịt mềm ngọt tự nhiên. Trọn phần bao gồm dưa leo tươi, rau răm thơm, muối ớt chanh chấm cực bắt vị và tùy chọn ăn kèm Xôi nếp dẻo thơm hoặc 6 Bánh bao chiên vàng giòn.',
+      en: 'Authentic rustic Mekong Delta feast favorite! Whole chicken marinated in our savory chili-salt spice rub and roasted to crispy golden perfection with juicy tender meat inside. Served complete with fresh cucumber, Vietnamese coriander (rau răm), zesty chili-lime dipping salt, plus your choice of fragrant sticky rice (xôi) or 6 golden fried mantou buns (bánh bao chiên).',
+      zh: '正宗越南湄公河三角洲风味宴席大菜！整只全鸡以秘制椒盐充分腌制，慢烤至外皮金黄焦脆、鸡肉鲜嫩多汁。整份包含清爽青瓜、越南香菜（rau răm）、酸辣青柠椒盐蘸料，并可任选搭配越式香糯米饭（Xôi）或 6 个金黄炸小馒头（Bánh bao chiên）。'
+    },
+    options: {
+      icon: '🍗',
+      label: {
+        fr: 'Choisir votre accompagnement inclus :',
+        vi: 'Chọn món ăn kèm (đã bao gồm):',
+        en: 'Choose your included side:',
+        zh: '选择所含主食搭配：'
+      },
+      choices: [
+        {
+          id: 'with_banh_bao',
+          price: 80,
+          priceDisplay: {
+            fr: '80$',
+            vi: '80$',
+            en: '$80',
+            zh: '80$'
+          },
+          name: {
+            fr: 'Avec 6 Petits Pains Frits (Bánh Bao Chiên) · 80$',
+            vi: 'Kèm 6 Bánh Bao Chiên + Rau · 80$',
+            en: 'With 6 Fried Mantou Buns & Herbs · $80',
+            zh: '配 6 个炸小馒头与时蔬 · 80$'
+          }
+        },
+        {
+          id: 'with_xoi',
+          price: 80,
+          priceDisplay: {
+            fr: '80$',
+            vi: '80$',
+            en: '$80',
+            zh: '80$'
+          },
+          name: {
+            fr: 'Avec Riz Gluant Parfumé (Xôi) · 80$',
+            vi: 'Kèm Xôi Nếp Dẻo Thơm + Rau · 80$',
+            en: 'With Fragrant Sticky Rice (Xôi) & Herbs · $80',
+            zh: '配越式香糯米饭与时蔬 · 80$'
+          }
+        }
+      ]
+    },
+    tags: {
+      fr: ['80$ / poulet entier · Précommande 24h', 'Herbes + Xôi ou 6 Bánh Bao', 'Sel Piment-Lime'],
+      vi: ['80$ / con · Đặt trước 24h', 'Kèm Rau + Xôi / 6 Bánh Bao', 'Muối Ớt Chanh'],
+      en: ['$80 / whole chicken · 24h Pre-Order', 'Herbs + Sticky Rice or 6 Buns', 'Chili-Lime Salt'],
+      zh: ['80$/整只 · 提前24h预订', '含香菜 + 糯米饭或6炸馒头', '青柠椒盐蘸料']
+    },
+    allergens: ['gluten', 'spicy'],
+    dietary: ['peanut_free_recipe', 'pork_free', 'dairy_free'],
+    portion: {
+      fr: '1 poulet entier + accompagnement · 4–6 pers. (80$)',
+      vi: '1 con nguyên con + rau + xôi / 6 bánh bao · 4–6 người (80$)',
+      en: '1 whole chicken + side & herbs · 4–6 ppl ($80)',
+      zh: '整只烤鸡 + 配菜与主食 · 4–6人份 (80$)'
+    },
+    customNote: {
+      fr: 'Précommande 24h à l’avance afin de mariner et rôtir votre poulet frais minute ! Inclus : concombre, rau răm, sel piment-lime et choix de riz gluant (xôi, sans gluten) ou 6 bánh bao frits (contient blé/gluten). Recette sans porc, sans produits laitiers et sans arachides. Appelez le (514) 880-8388 pour réserver.',
+      vi: 'Đặt trước 24 tiếng để bếp ướp thấm vị và nướng nóng giòn nguyên con! Trọn phần 80$/con gồm rau răm, dưa leo, muối ớt chanh và chọn kèm Xôi nếp dẻo hoặc 6 Bánh bao chiên. Không thịt heo · Không sữa · Không đậu phộng (chọn Xôi nếu kiêng gluten). Gọi (514) 880-8388 để đặt ngay!',
+      en: 'Please pre-order 24 hours in advance so we marinate and roast your whole chicken fresh! $80 includes cucumber, Vietnamese coriander, chili-lime salt, and your choice of sticky rice (gluten-free) or 6 fried mantou buns (contains wheat/gluten). Pork-free, dairy-free & peanut-free recipe. Call (514) 880-8388 to reserve.',
+      zh: '请提前 24 小时预订，新鲜腌制现烤整只出炉！80$/只包含青瓜、越南香菜、青柠椒盐，并可任选香糯米饭（无麸质）或 6 个炸小馒头（含小麦麸质）。不含猪肉、乳制品及花生。欢迎致电 (514) 880-8388 预订。'
+    },
+    videoReel: 'gal-reel-ga-nuong',
+    videoReelDuration: '10',
+    image: 'assets/images/menu-feast-ga-nuong-muoi-ot.jpg'
+  },
   {
     id: 'feast-lau-thai-tom-yum',
     category: 'feast',

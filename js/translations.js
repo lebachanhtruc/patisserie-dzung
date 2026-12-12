@@ -425,7 +425,7 @@ const TRANSLATIONS = {
   },
 
   vi: {
-    page_title: "Pâtisserie Dzung Brossard | Menu 40 Món & Chè (4.9★)",
+    page_title: "Pâtisserie Dzung Brossard | Menu 41 Món & Chè (4.9★)",
     // Header & Navigation
     nav_home: "Trang Chủ",
     nav_story: "Câu Chuyện",

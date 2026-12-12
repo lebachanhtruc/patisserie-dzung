@@ -99,6 +99,33 @@ const GALLERY_ITEMS = [
     }
   },
   {
+    id: 'gal-reel-ga-nuong',
+    type: 'video',
+    category: 'videos',
+    src: 'assets/videos/ga-nuong-muoi-ot-reel.mp4?v=20261212c',
+    poster: 'assets/images/ga-nuong-muoi-ot-reel-poster.jpg?v=20261212c',
+    width: 720,
+    height: 1280,
+    badge: {
+      fr: '🔥 Plat de Fête · Vidéo 10s · 80$',
+      vi: '🔥 Món Tiệc Mới · Video 10s · 80$',
+      en: '🔥 New Feast Dish · 10s Video · $80',
+      zh: '🔥 宴席新品 · 10秒视频 · 80$'
+    },
+    title: {
+      fr: 'Gà Nướng Muối Ớt · Poulet Entier Grillé au Sel Pimenté (80$)',
+      vi: 'Gà Nướng Muối Ớt Nguyên Con · Kèm Rau + Xôi / Bánh Bao (80$)',
+      en: 'Gà Nướng Muối Ớt · Chili-Salt Grilled Whole Chicken ($80)',
+      zh: '越式椒盐烤全鸡 · 配时蔬与糯米饭/炸馒头 (80$)'
+    },
+    desc: {
+      fr: 'Vidéo 9:16 (10s) · 80$ / poulet entier (précommande 24h) : peau dorée croustillante au sel pimenté, accompagné de concombre, rau răm, sel piment-lime et choix de riz gluant (xôi) ou 6 petits pains frits.',
+      vi: 'Video dọc 9:16 (10s) · 80$ / con (đặt trước 24 tiếng) : gà nguyên con nướng muối ớt vàng giòn hương vị Miền Tây, ăn kèm dưa leo, rau răm, muối ớt chanh và tùy chọn Xôi nếp hoặc 6 Bánh bao chiên.',
+      en: 'Vertical 9:16 video (10s) · $80 / whole chicken (24h pre-order): crispy golden Mekong Delta chili-salt roast chicken with fresh cucumber, Vietnamese coriander, chili-lime salt, and choice of sticky rice or 6 fried buns.',
+      zh: '竖版 9:16 短视频 (10秒) · 80$/整只（提前24小时预订）：湄公河风味金黄焦脆椒盐烤全鸡，附清爽青瓜、香菜、青柠椒盐，并可任选糯米饭或 6 个金黄炸小馒头。'
+    }
+  },
+  {
     id: 'gal-tutorial-goi-bo-khoai-mon',
     type: 'video',
     category: 'videos',
@@ -847,6 +874,10 @@ function navigateToView(viewName, updateHash = true, shouldFocus = false) {
 
     window.scrollTo({ top: 0, behavior: 'instant' });
 
+    if (normalizedView === 'home' && hasTrackedInitialView && typeof scheduleHolidayPopupOnHome === 'function') {
+      scheduleHolidayPopupOnHome(320);
+    }
+
     if (normalizedView === 'menu') {
       requestAnimationFrame(() => {
         syncSiteHeaderHeight();
@@ -1054,6 +1085,24 @@ function hydrateHolidayModalMedia(dialog) {
   dialog.dataset.mediaHydrated = '1';
 }
 
+let holidayPopupTimer = null;
+
+function scheduleHolidayPopupOnHome(delayMs = 360) {
+  if (!isHolidayCampaignActive()) return;
+  if (holidayPopupTimer) {
+    clearTimeout(holidayPopupTimer);
+    holidayPopupTimer = null;
+  }
+  holidayPopupTimer = setTimeout(() => {
+    holidayPopupTimer = null;
+    const stillHome = currentView === 'home';
+    const anyModalOpen = Boolean(document.querySelector('dialog[open]'));
+    if (stillHome && !anyModalOpen && typeof window.openHolidayPosterModal === 'function') {
+      window.openHolidayPosterModal();
+    }
+  }, delayMs);
+}
+
 function initHolidayPosterModal() {
   const dialog = document.getElementById('holiday-poster-modal');
   const cateringBanner = document.getElementById('catering-holiday-banner');
@@ -1073,24 +1122,12 @@ function initHolidayPosterModal() {
   const posterTrigger = document.getElementById('holiday-poster-cta-img');
   const viewMenuBtn = document.getElementById('holiday-view-menu-btn');
   const langBtns = dialog.querySelectorAll('[data-holiday-lang]');
-  const seenKey = 'dzung_holiday_2026_seen';
-
-  // If visitor arrived directly via the holiday QR code or straight to #catering, mark seen
-  try {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('utm_campaign') === 'holiday_2026_catering' || currentView === 'catering') {
-      window.sessionStorage.setItem(seenKey, '1');
-    }
-  } catch (_) {}
-
-  function markSeen() {
-    try {
-      window.sessionStorage.setItem(seenKey, '1');
-    } catch (_) {}
-  }
 
   function closeHolidayDialog() {
-    markSeen();
+    if (holidayPopupTimer) {
+      clearTimeout(holidayPopupTimer);
+      holidayPopupTimer = null;
+    }
     if (dialog.open) {
       dialog.close();
     }
@@ -1100,7 +1137,6 @@ function initHolidayPosterModal() {
     if (!isHolidayCampaignActive() || typeof dialog.showModal !== 'function' || dialog.open) return;
     hydrateHolidayModalMedia(dialog);
     syncHolidayPosterModalLang(currentLang);
-    markSeen();
     dialog.showModal();
     trackEvent('holiday_popup_view', {
       lang: currentLang,
@@ -1142,8 +1178,6 @@ function initHolidayPosterModal() {
     });
   });
 
-  dialog.addEventListener('cancel', markSeen);
-
   // Backdrop click fallback for browsers without <dialog closedby="any">
   if (!('closedBy' in HTMLDialogElement.prototype)) {
     dialog.addEventListener('click', (event) => {
@@ -1159,23 +1193,9 @@ function initHolidayPosterModal() {
     });
   }
 
-  // Auto-open on Homepage first visit of the session (never interrupt #catering/#menu/#gallery/#visit)
-  let alreadySeen = false;
-  try {
-    alreadySeen = window.sessionStorage.getItem(seenKey) === '1';
-  } catch (_) {}
-
-  const closureDialog = document.getElementById('closure-notice-modal');
-  const closureOpen = Boolean(closureDialog && closureDialog.open);
-
-  if (currentView === 'home' && !alreadySeen && !closureOpen) {
-    setTimeout(() => {
-      const stillHome = currentView === 'home';
-      const anyModalOpen = Boolean(document.querySelector('dialog[open]'));
-      if (stillHome && !anyModalOpen) {
-        openHolidayDialog();
-      }
-    }, 450);
+  // Open automatically on Homepage entry (and re-opens every time visitor returns to Homepage)
+  if (currentView === 'home') {
+    scheduleHolidayPopupOnHome(450);
   }
 }
 

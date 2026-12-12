@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.patisseriedzung.ca/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://www.patisseriedzung.ca/menu</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -37,13 +37,17 @@
       <image:title>Xôi Gà Mắm Nhĩ — Pâtisserie Dzung Brossard</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://www.patisseriedzung.ca/assets/images/menu-feast-ga-nuong-muoi-ot.jpg</image:loc>
+      <image:title>Gà Nướng Muối Ớt Nguyên Con — Plats de Fête Pâtisserie Dzung Brossard</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://www.patisseriedzung.ca/assets/images/menu-feast-lau-thai-tom-yum.jpg</image:loc>
       <image:title>Lẩu Thái Tom-Yum — Plats de Fête Pâtisserie Dzung Brossard</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.patisseriedzung.ca/desserts</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -69,7 +73,7 @@
   </url>
   <url>
     <loc>https://www.patisseriedzung.ca/goi-bo</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
