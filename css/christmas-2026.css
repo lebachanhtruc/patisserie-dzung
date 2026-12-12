@@ -1,0 +1,654 @@
+/* ==========================================================================
+   PÂTISSERIE DZUNG — CHRISTMAS 2026 "NUIT MAGIQUE DE NOËL" THEME
+   Shared across: / (SPA), /menu, /desserts, /goi-bo
+   Strictly scoped under html.dz-xmas-2026 (auto-expires after 2027-01-01 EST)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOP CRIMSON HOLIDAY ANNOUNCEMENT RIBBON (All 4 Pages)
+   -------------------------------------------------------------------------- */
+html.dz-xmas-2026 .dz-xmas-topbar {
+  background: linear-gradient(90deg, #7F190E 0%, #B32B1B 50%, #7F190E 100%);
+  color: #FCF8F0;
+  border-bottom: 1.5px solid #E8B858;
+  padding: 7px 14px;
+  font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 0.77rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  text-align: center;
+  position: relative;
+  z-index: 120;
+}
+
+html.dz-xmas-2026 .dz-xmas-topbar-text {
+  color: #FCF8F0;
+}
+
+html.dz-xmas-2026 .dz-xmas-topbar-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #FCF8F0;
+  color: #921F12;
+  border: 1px solid #F7DFA8;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+html.dz-xmas-2026 .dz-xmas-topbar-cta:hover {
+  background: #FFF3D1;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   2. ROYAL EMERALD HEADER + SANTA HAT ON LOGO (All 4 Pages)
+   -------------------------------------------------------------------------- */
+html.dz-xmas-2026 .site-header,
+html.dz-xmas-2026 .topbar,
+html.dz-xmas-2026 .top-bar {
+  background-color: rgba(11, 38, 26, 0.97) !important;
+  border-bottom: 2px solid #E8B858 !important;
+  box-shadow: 0 6px 24px rgba(4, 15, 10, 0.24);
+}
+
+html.dz-xmas-2026 .brand-wordmark-title,
+html.dz-xmas-2026 .brand-name {
+  color: #FCF8F0 !important;
+}
+
+html.dz-xmas-2026 .brand-wordmark-sub,
+html.dz-xmas-2026 .brand-sub {
+  color: #F2CD78 !important;
+}
+
+html.dz-xmas-2026 .nav-link,
+html.dz-xmas-2026 .nav-links a {
+  color: #FCF8F0 !important;
+}
+
+html.dz-xmas-2026 .nav-link:hover,
+html.dz-xmas-2026 .nav-link.active,
+html.dz-xmas-2026 .nav-links a:hover,
+html.dz-xmas-2026 .nav-links a.active {
+  color: #F5C76B !important;
+  border-bottom-color: #F5C76B !important;
+}
+
+html.dz-xmas-2026 .header-cta-catering,
+html.dz-xmas-2026 .lang-current-btn,
+html.dz-xmas-2026 .topbar .btn-outline,
+html.dz-xmas-2026 .topbar .lang-btn {
+  background: rgba(252, 248, 240, 0.09) !important;
+  color: #FCF8F0 !important;
+  border-color: rgba(247, 222, 160, 0.72) !important;
+}
+
+html.dz-xmas-2026 .header-cta-catering:hover,
+html.dz-xmas-2026 .topbar .btn-outline:hover {
+  background: rgba(232, 184, 88, 0.22) !important;
+  color: #FFF5D6 !important;
+}
+
+html.dz-xmas-2026 .mobile-toggle {
+  background: rgba(252, 248, 240, 0.1) !important;
+  border-color: #F2CD78 !important;
+}
+
+html.dz-xmas-2026 .mobile-toggle span {
+  background: #FCF8F0 !important;
+}
+
+/* Keep mobile nav drawer high-contrast on dark royal header */
+@media (max-width: 960px) {
+  html.dz-xmas-2026 .nav-menu.active {
+    background: #0D2D1F !important;
+    border-bottom: 2px solid #E8B858 !important;
+  }
+  html.dz-xmas-2026 .nav-menu.active .nav-mobile-addr {
+    color: #F2CD78 !important;
+  }
+}
+
+/* Santa Hat perched neatly on Logo badge */
+html.dz-xmas-2026 .site-header .brand-logo-tile,
+html.dz-xmas-2026 .topbar .brand-tile,
+html.dz-xmas-2026 .top-bar .brand-link {
+  position: relative;
+  overflow: visible !important;
+}
+
+html.dz-xmas-2026 .dz-xmas-santa-hat {
+  position: absolute;
+  top: -15px;
+  left: -9px;
+  width: 36px;
+  height: 30px;
+  transform: rotate(-16deg);
+  pointer-events: none;
+  z-index: 10;
+}
+
+html.dz-xmas-2026 .topbar .dz-xmas-santa-hat {
+  top: -13px;
+  left: -8px;
+  width: 30px;
+  height: 25px;
+}
+
+html.dz-xmas-2026 .top-bar .dz-xmas-santa-hat {
+  top: -10px;
+  left: -13px;
+  width: 24px;
+  height: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   3. HOMEPAGE (/) — CHRISTMAS EVE STORYBOOK NIGHT HERO (Lantern-Free)
+   -------------------------------------------------------------------------- */
+html.dz-xmas-2026 .lk-hero.dz-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(86px, 8.2vw, 114px) 0 clamp(98px, 9.4vw, 128px);
+  background-color: #0B261A !important;
+  background-image:
+    linear-gradient(90deg, rgba(7, 25, 17, 0.74) 0%, rgba(7, 25, 17, 0.44) 48%, rgba(7, 25, 17, 0.14) 100%),
+    url('/assets/images/christmas-2026/night-panorama.webp?v=20261212a') !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  color: #FCF8F0;
+}
+
+html.dz-xmas-2026 .lk-hero.dz-hero .lk-hero-grid {
+  position: relative;
+  z-index: 7;
+}
+
+html.dz-xmas-2026 .dz-xmas-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 15px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #C83826 0%, #942013 100%);
+  border: 1.5px solid #F7DFA8;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+  color: #FCF8F0;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  max-width: 100%;
+}
+
+html.dz-xmas-2026 #hero .lk-eyebrow {
+  color: #F7DFA8 !important;
+  display: block;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+html.dz-xmas-2026 #hero .lk-eyebrow::before {
+  color: #E8A838 !important;
+}
+
+html.dz-xmas-2026 .lk-hero-title {
+  color: #FCF8F0 !important;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.56);
+}
+
+html.dz-xmas-2026 .lk-hero-title .script-accent {
+  color: #F7CB6E !important;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+
+html.dz-xmas-2026 .lk-hero-lede {
+  color: rgba(252, 248, 240, 0.94) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+html.dz-xmas-2026 #hero .btn-tactile-gold {
+  background-color: #E8A838;
+  color: #0D291C;
+  border-color: #FFF3CF;
+  box-shadow: 0 4px 0 #071911, 0 10px 24px rgba(232, 168, 56, 0.34);
+}
+
+html.dz-xmas-2026 #hero .btn-tactile-outline {
+  background: rgba(8, 28, 19, 0.58);
+  color: #FCF8F0 !important;
+  border-color: #F7DFA8 !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 0 #071911;
+}
+
+html.dz-xmas-2026 #hero .btn-tactile-outline:hover {
+  background: #FCF8F0;
+  color: #143D2B !important;
+}
+
+/* Frosted-Glass Holiday Open-Hours Card under Hero CTAs */
+html.dz-xmas-2026 .dz-xmas-hours-card {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 15px;
+  border-radius: 14px;
+  background: rgba(7, 24, 16, 0.74);
+  border: 1px solid rgba(247, 222, 160, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.81rem;
+  color: #FCF8F0;
+  line-height: 1.4;
+}
+
+html.dz-xmas-2026 .dz-xmas-hours-card strong {
+  color: #F7DFA8;
+}
+
+html.dz-xmas-2026 .dz-xmas-hours-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #F5C76B;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+html.dz-xmas-2026 .dz-xmas-hours-btn:hover {
+  color: #FFF3CF;
+}
+
+/* Glowing Frosted Bakery Window Frame + Snowcap + Royal Wreath around Wax Seal */
+@media (min-width: 1024px) {
+  html.dz-xmas-2026 .lk-hero-media {
+    margin-top: 98px;
+  }
+}
+
+html.dz-xmas-2026 .lk-hero-frame {
+  border: 3px solid #F2CD78 !important;
+  box-shadow:
+    0 0 34px rgba(242, 205, 120, 0.34),
+    10px 10px 0 rgba(232, 168, 56, 0.9),
+    0 24px 48px rgba(0, 0, 0, 0.55) !important;
+}
+
+html.dz-xmas-2026 .dz-xmas-frame-snowcap {
+  position: absolute;
+  top: -14px;
+  left: 10px;
+  right: 84px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 12;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
+}
+
+html.dz-xmas-2026 .dz-xmas-frame-snowcap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+html.dz-xmas-2026 .dz-artisan-seal {
+  overflow: visible !important;
+  background: linear-gradient(180deg, #C43222 0%, #8C1D11 100%) !important;
+  border: 2px solid #FFF2C6 !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dz-xmas-2026 .dz-artisan-seal .dz-seal-title,
+html.dz-xmas-2026 .dz-artisan-seal .dz-seal-sub {
+  color: #FCF8F0 !important;
+}
+
+html.dz-xmas-2026 .dz-artisan-seal .dz-seal-star {
+  color: #FFF2C6 !important;
+}
+
+/* Unlock global img max-width:100% so wreath encircles the outside rim cleanly */
+html.dz-xmas-2026 .dz-xmas-seal-wreath {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 156%;
+  height: 156%;
+  max-width: none !important;
+  max-height: none !important;
+  transform: translate(-50%, -48%) rotate(8deg);
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 14;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.48));
+}
+
+/* Festive Gold Ticker Pill */
+html.dz-xmas-2026 .dz-xmas-ticker-pill {
+  background: #A32A1A;
+  color: #FCF8F0;
+  padding: 4px 13px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+/* SPA Sub-View Headers (#menu, #catering, #gallery, #visit inside /) */
+html.dz-xmas-2026 .lk-page-head {
+  position: relative;
+  overflow: hidden;
+  background-color: #0D2D1F !important;
+  background-image:
+    linear-gradient(180deg, rgba(11, 38, 26, 0.72) 0%, rgba(11, 38, 26, 0.86) 100%),
+    url('/assets/images/christmas-2026/night-panorama.webp?v=20261212a') !important;
+  background-size: cover !important;
+  background-position: center 22% !important;
+  color: #FCF8F0 !important;
+  border-bottom: 3px solid #E8B858;
+}
+
+html.dz-xmas-2026 .lk-page-head .container {
+  position: relative;
+  z-index: 4;
+}
+
+html.dz-xmas-2026 .lk-page-head .lk-eyebrow {
+  color: #F7DFA8 !important;
+}
+
+html.dz-xmas-2026 .lk-page-head .lk-page-title {
+  color: #FCF8F0 !important;
+}
+
+html.dz-xmas-2026 .lk-page-head .script-accent {
+  color: #F7CB6E !important;
+}
+
+html.dz-xmas-2026 .lk-page-head .lk-page-lede,
+html.dz-xmas-2026 .lk-page-head p {
+  color: rgba(252, 248, 240, 0.9) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. STATIC PAGES: /menu & /desserts — STARRY NIGHT HERO + FESTIVE TAGS
+   -------------------------------------------------------------------------- */
+html.dz-xmas-2026 section.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 68px 0 88px !important;
+  background-color: #0B261A !important;
+  background-image:
+    linear-gradient(90deg, rgba(7, 25, 17, 0.76) 0%, rgba(7, 25, 17, 0.46) 54%, rgba(7, 25, 17, 0.22) 100%),
+    url('/assets/images/christmas-2026/night-panorama.webp?v=20261212a') !important;
+  background-size: cover !important;
+  background-position: center 36% !important;
+  background-repeat: no-repeat !important;
+}
+
+html.dz-xmas-2026 section.hero .container {
+  position: relative;
+  z-index: 6;
+}
+
+html.dz-xmas-2026 .dz-xmas-dish-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 7px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #B82E1E 0%, #8A1C10 100%);
+  color: #FCF8F0;
+  border: 1px solid #F2CD78;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   5. STATIC PAGE: /goi-bo — FESTIVE EMERALD NIGHT CARD + SNOW
+   -------------------------------------------------------------------------- */
+html.dz-xmas-2026 .top-bar .top-call-btn {
+  border-color: #FFF0C2 !important;
+}
+
+html.dz-xmas-2026 .hero-head {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 18px 28px !important;
+  margin-top: 8px;
+  border-radius: 20px;
+  border: 2px solid #E8B858;
+  box-shadow: 0 14px 32px rgba(11, 38, 26, 0.24);
+  background-color: #0B261A !important;
+  background-image:
+    linear-gradient(180deg, rgba(7, 25, 17, 0.56) 0%, rgba(7, 25, 17, 0.72) 100%),
+    url('/assets/images/christmas-2026/night-panorama-mobile.webp?v=20261212a') !important;
+  background-size: cover !important;
+  background-position: center 28% !important;
+}
+
+html.dz-xmas-2026 .hero-head > * {
+  position: relative;
+  z-index: 6;
+}
+
+html.dz-xmas-2026 .hero-head .kicker-pill {
+  background: linear-gradient(180deg, #C83826 0%, #942013 100%) !important;
+  color: #FCF8F0 !important;
+  border: 1.5px solid #F7DFA8 !important;
+}
+
+html.dz-xmas-2026 .hero-head .dish-title {
+  color: #FCF8F0 !important;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+
+html.dz-xmas-2026 .hero-head .dish-sub {
+  color: #F7CB6E !important;
+}
+
+html.dz-xmas-2026 .hero-head .dish-sub-en {
+  color: rgba(252, 248, 240, 0.88) !important;
+}
+
+html.dz-xmas-2026 .video-card {
+  position: relative;
+  border-color: #E8B858 !important;
+  box-shadow: 0 14px 30px rgba(11, 38, 26, 0.16) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. FESTIVE FOOTER LIGHTS & SNOW TOGGLE (All Pages)
+   -------------------------------------------------------------------------- */
+html.dz-xmas-2026 .footer-section {
+  position: relative;
+  overflow: hidden;
+  padding-top: 108px !important;
+}
+
+html.dz-xmas-2026 footer.footer {
+  position: relative;
+  overflow: hidden;
+  padding-top: 64px !important;
+  border-top: 3px solid #E8B858;
+}
+
+html.dz-xmas-2026 .dz-xmas-footer-lights {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 32px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+html.dz-xmas-2026 footer.footer .dz-xmas-footer-lights {
+  top: 2px;
+}
+
+html.dz-xmas-2026 .dz-xmas-footer-lights svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+html.dz-xmas-2026 .dz-xmas-snow-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(252, 248, 240, 0.08);
+  color: #F7DFA8;
+  border: 1px solid rgba(232, 184, 88, 0.55);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+html.dz-xmas-2026 .dz-xmas-snow-toggle:hover {
+  background: rgba(232, 184, 88, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   7. PURE GPU-COMPOSITED GENTLE SNOWFALL (Zero JS frame loop)
+   -------------------------------------------------------------------------- */
+html.dz-xmas-2026 .dz-xmas-snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+html.dz-xmas-2026 .dz-xmas-flake {
+  position: absolute;
+  top: -28px;
+  display: block;
+  will-change: transform;
+  animation: dzXmasFall var(--dz-dur, 12s) linear infinite;
+  animation-delay: var(--dz-delay, 0s);
+}
+
+@keyframes dzXmasFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--dz-op, 0.72);
+  }
+  90% {
+    opacity: var(--dz-op, 0.72);
+  }
+  100% {
+    transform: translate3d(var(--dz-drift, 26px), 780px, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+html.dz-xmas-snow-paused .dz-xmas-snow-layer {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.dz-xmas-2026 .dz-xmas-flake {
+    animation: none !important;
+    top: var(--dz-static-y, 24%);
+    opacity: calc(var(--dz-op, 0.72) * 0.75);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE MOBILE OPTIMIZATION (<= 768px — Fast Mobile WebP + Zero Overlap)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  html.dz-xmas-2026 .dz-xmas-topbar {
+    font-size: 0.66rem;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  html.dz-xmas-2026 .dz-xmas-topbar-cta {
+    font-size: 0.62rem;
+    padding: 2px 9px;
+  }
+
+  html.dz-xmas-2026 .lk-hero.dz-hero {
+    padding: 134px 0 88px !important;
+    background-image:
+      linear-gradient(180deg, rgba(7, 25, 17, 0.1) 0%, rgba(7, 25, 17, 0.45) 46%, rgba(7, 25, 17, 0.86) 100%),
+      url('/assets/images/christmas-2026/night-panorama-mobile.webp?v=20261212a') !important;
+    background-size: 168% auto !important;
+    background-position: 64% top !important;
+  }
+
+  html.dz-xmas-2026 section.hero {
+    padding: 46px 0 58px !important;
+    background-image:
+      linear-gradient(180deg, rgba(7, 25, 17, 0.66) 0%, rgba(7, 25, 17, 0.82) 100%),
+      url('/assets/images/christmas-2026/night-panorama-mobile.webp?v=20261212a') !important;
+    background-size: cover !important;
+    background-position: 64% top !important;
+  }
+
+  html.dz-xmas-2026 .dz-xmas-hero-pill {
+    font-size: 0.62rem;
+    padding: 4px 11px;
+    letter-spacing: 0.08em;
+  }
+
+  html.dz-xmas-2026 .dz-xmas-frame-snowcap {
+    top: -11px;
+    height: 18px;
+    right: 60px;
+  }
+
+  html.dz-xmas-2026 .dz-xmas-seal-wreath {
+    width: 152%;
+    height: 152%;
+  }
+
+  html.dz-xmas-2026 .dz-xmas-hours-card {
+    font-size: 0.74rem;
+    padding: 8px 12px;
+    margin-top: 12px;
+  }
+
+  html.dz-xmas-2026 .footer-section {
+    padding-top: 96px !important;
+  }
+}
