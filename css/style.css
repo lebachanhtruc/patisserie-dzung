@@ -3575,6 +3575,7 @@ h4:focus,
 
 .footer-socials {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
