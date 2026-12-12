@@ -142,6 +142,16 @@
       "source": "/qr-goibo",
       "destination": "/goi-bo?utm_source=packaging&utm_medium=qr&utm_campaign=goi_bo_box",
       "permanent": false
+    },
+    {
+      "source": "/qr-le",
+      "destination": "/?utm_source=holiday_poster&utm_medium=qr&utm_campaign=holiday_2026_catering#catering",
+      "permanent": false
+    },
+    {
+      "source": "/fetes",
+      "destination": "/?utm_source=holiday_poster&utm_medium=qr&utm_campaign=holiday_2026_catering#catering",
+      "permanent": false
     }
   ],
   "rewrites": [

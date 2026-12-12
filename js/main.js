@@ -517,6 +517,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCart();
   updateStoreOpenStatus();
   initClosureNoticeModal();
+  initHolidayPosterModal();
   initLaw25Consent();
   initAnalyticsTracking();
 });
@@ -1010,6 +1011,170 @@ function initClosureNoticeModal() {
   }, 30000);
 }
 
+function isHolidayCampaignActive() {
+  try {
+    const now = new Date();
+    const formatter = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Toronto',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+    const parts = formatter.formatToParts(now);
+    const year = (parts.find(p => p.type === 'year') || {}).value || '';
+    const month = (parts.find(p => p.type === 'month') || {}).value || '';
+    const day = (parts.find(p => p.type === 'day') || {}).value || '';
+    const ymd = `${year}-${month}-${day}`;
+    // Active through New Year's Day (2027-01-01 23:59:59 America/Toronto).
+    return ymd <= '2027-01-01';
+  } catch (err) {
+    return false;
+  }
+}
+
+function syncHolidayPosterModalLang(lang) {
+  const normalized = ['fr', 'vi', 'en', 'zh'].includes(lang) ? lang : 'fr';
+  const img = document.getElementById('holiday-poster-img');
+  if (img && img.dataset.loaded === '1') {
+    const targetSrc = `assets/images/holiday-2026-poster-${normalized}.webp?v=20261212a`;
+    if (img.getAttribute('src') !== targetSrc) {
+      img.setAttribute('src', targetSrc);
+    }
+    const t = (typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS[normalized]) || {};
+    if (t.holiday_poster_alt) {
+      img.setAttribute('alt', t.holiday_poster_alt);
+    }
+  }
+
+  document.querySelectorAll('[data-holiday-lang]').forEach(btn => {
+    if (btn.getAttribute('data-holiday-lang') === normalized) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+  });
+}
+
+function initHolidayPosterModal() {
+  const dialog = document.getElementById('holiday-poster-modal');
+  const cateringBanner = document.getElementById('catering-holiday-banner');
+
+  if (!isHolidayCampaignActive()) {
+    if (cateringBanner) cateringBanner.hidden = true;
+    if (dialog) {
+      if (dialog.open) dialog.close();
+      dialog.remove();
+    }
+    return;
+  }
+
+  if (!dialog) return;
+
+  const img = document.getElementById('holiday-poster-img');
+  const closeBtn = document.getElementById('close-holiday-modal-btn');
+  const posterTrigger = document.getElementById('holiday-poster-cta-img');
+  const viewMenuBtn = document.getElementById('holiday-view-menu-btn');
+  const langBtns = dialog.querySelectorAll('[data-holiday-lang]');
+  const seenKey = 'dzung_holiday_2026_seen';
+
+  // If visitor arrived directly via the holiday QR code or straight to #catering, mark seen
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('utm_campaign') === 'holiday_2026_catering' || currentView === 'catering') {
+      window.sessionStorage.setItem(seenKey, '1');
+    }
+  } catch (_) {}
+
+  function markSeen() {
+    try {
+      window.sessionStorage.setItem(seenKey, '1');
+    } catch (_) {}
+  }
+
+  function closeHolidayDialog() {
+    markSeen();
+    if (dialog.open) {
+      dialog.close();
+    }
+  }
+
+  function openHolidayDialog() {
+    if (!isHolidayCampaignActive() || typeof dialog.showModal !== 'function' || dialog.open) return;
+    if (img) {
+      img.dataset.loaded = '1';
+      syncHolidayPosterModalLang(currentLang);
+    }
+    markSeen();
+    dialog.showModal();
+    trackEvent('holiday_popup_view', {
+      lang: currentLang,
+      view: currentView
+    });
+  }
+
+  function goToHolidayCatering() {
+    closeHolidayDialog();
+    navigateToView('catering');
+    setTimeout(() => {
+      const banquetSection = document.getElementById('catering-banquet-sets');
+      if (banquetSection) {
+        banquetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 120);
+  }
+
+  window.openHolidayPosterModal = openHolidayDialog;
+
+  if (closeBtn) closeBtn.addEventListener('click', closeHolidayDialog);
+  if (posterTrigger) posterTrigger.addEventListener('click', goToHolidayCatering);
+  if (viewMenuBtn) viewMenuBtn.addEventListener('click', goToHolidayCatering);
+
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.getAttribute('data-holiday-lang');
+      if (lang && typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS[lang]) {
+        switchLanguage(lang);
+      }
+    });
+  });
+
+  dialog.addEventListener('cancel', markSeen);
+
+  // Backdrop click fallback for browsers without <dialog closedby="any">
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const isInside = (
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width
+      );
+      if (!isInside) closeHolidayDialog();
+    });
+  }
+
+  // Auto-open on Homepage first visit of the session (never interrupt #catering/#menu/#gallery/#visit)
+  let alreadySeen = false;
+  try {
+    alreadySeen = window.sessionStorage.getItem(seenKey) === '1';
+  } catch (_) {}
+
+  const closureDialog = document.getElementById('closure-notice-modal');
+  const closureOpen = Boolean(closureDialog && closureDialog.open);
+
+  if (currentView === 'home' && !alreadySeen && !closureOpen) {
+    setTimeout(() => {
+      const stillHome = currentView === 'home';
+      const anyModalOpen = Boolean(document.querySelector('dialog[open]'));
+      if (stillHome && !anyModalOpen) {
+        openHolidayDialog();
+      }
+    }, 450);
+  }
+}
+
 function updateStoreOpenStatus() {
   const statusElements = Array.from(document.querySelectorAll('.live-store-status'));
   if (!statusElements.length) return;
@@ -1162,6 +1327,10 @@ function updateLanguageUI(lang) {
       btn.classList.remove('active');
     }
   });
+
+  if (typeof syncHolidayPosterModalLang === 'function') {
+    syncHolidayPosterModalLang(lang);
+  }
 }
 
 function applyTranslations(lang) {

@@ -704,7 +704,7 @@
   </script>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20261208a" />
+  <link rel="stylesheet" href="css/style.css?v=20261212a" />
 </head>
 <body>
 
@@ -1390,7 +1390,7 @@
             <span class="script-accent is-red" data-i18n="catering_script_sub">pour tous vos convives</span>
           </h2>
           <p class="lk-page-lead" data-i18n="catering_subtitle">
-            Anniversaires, réunions d'entreprise ou fêtes de famille : nous préparons sur mesure des plateaux de Bánh Mì croustillants, street food de Saigon, pâtisseries traditionnelles et boissons fraîches.
+            Anniversaires, fêtes de fin d'année, réunions d'entreprise ou repas de famille : nous préparons tout plat vietnamien selon vos envies — en menu complet sur mesure ou simplement à la carte (plats individuels).
           </p>
           <div class="lk-btn-row" style="margin-top: 1.35rem;">
             <a href="tel:+15148808388" class="btn-tactile btn-tactile-dark" data-i18n="catering_cta_phone_full">
@@ -1424,8 +1424,11 @@
               <p class="dz-banquet-subtitle" data-i18n="banquet_subtitle">
                 Menus de réception complets pour 10 personnes · Fêtes de famille, anniversaires, mariages intimes &amp; événements d'entreprise.
               </p>
+              <div class="dz-banquet-holiday-banner" id="catering-holiday-banner" data-i18n="banquet_holiday_banner">
+                ✦ OUVERT POUR LES FÊTES : 24, 25, 26, 31 DÉC &amp; 01 JAN (10h30 – 20h00) · Commandes festives ouvertes
+              </div>
               <div class="dz-banquet-flex-pill" data-i18n="banquet_flex_pill">
-                ✨ Menus d'inspiration · Composez &amp; échangez librement les plats entre les 3 Sets
+                ✨ Menus d'inspiration · Demandez n'importe quel plat (même hors menu) ou commandez à la carte !
               </div>
               <div class="dz-banquet-ornament" aria-hidden="true">
                 <span class="dz-ornament-line"></span>
@@ -1447,14 +1450,22 @@
 
             <!-- Heritage Closing Footnote & Direct Phone Quote Concierge Bar -->
             <footer class="dz-banquet-footer">
+              <div class="dz-banquet-custom-box">
+                <p class="dz-banquet-custom-title" data-i18n="banquet_custom_title">
+                  ✦ TOUT PLAT SUR DEMANDE &amp; COMMANDE À LA CARTE
+                </p>
+                <p class="dz-banquet-custom-desc" data-i18n="banquet_custom_desc">
+                  Vous avez envie d'un plat précis, même absent des 3 Sets ci-dessus ? Notre cuisine prépare n'importe quel plat selon vos souhaits — et vous pouvez aussi commander des plats individuels à la carte sans obligation de prendre un Set complet !
+                </p>
+              </div>
               <p class="dz-banquet-footnote" data-i18n="banquet_footnote">
-                * Tous nos menus sont préparés pour 10 convives · Un menu supérieur peut échanger son dessert contre celui d'un menu inférieur.
+                * Chaque set est conçu pour 10 convives à titre d'inspiration · Vous pouvez librement échanger des plats, commander à la carte ou demander tout autre plat sur mesure.
               </p>
               <p class="dz-banquet-blessing" data-i18n="banquet_blessing">
                 ✦ Au plaisir de vous servir pour vos moments précieux ✦
               </p>
               <div class="dz-banquet-quote-bar">
-                <span class="dz-banquet-quote-kicker" data-i18n="banquet_quote_kicker">Devis rapide &amp; personnalisation par téléphone :</span>
+                <span class="dz-banquet-quote-kicker" data-i18n="banquet_quote_kicker">Envie d'un plat sur mesure, d'une commande à la carte ou d'un devis ?</span>
                 <a href="tel:+15148808388" class="btn-tactile btn-tactile-gold dz-banquet-quote-btn" data-track="catering_banquet_quote_call" data-i18n="banquet_quote_btn">
                   📞 Appeler le (514) 880-8388 pour les tarifs
                 </a>
@@ -1492,7 +1503,7 @@
       </section>
 
       <!-- Unified Luxury Showcase Card -->
-      <section id="catering" class="catering-section">
+      <section id="catering-contact-card" class="catering-section">
         <div class="container">
           <div class="catering-luxury-card">
             <div class="catering-media-col">
@@ -2131,6 +2142,47 @@
   </dialog>
 
   <!-- ==========================================================================
+       MODAL 5: HOLIDAY 2026-2027 OPEN HOURS & CATERING POSTER POP-UP
+       (Auto-shows once per session on Homepage · Auto-expires after 2027-01-01)
+       ========================================================================== -->
+  <dialog id="holiday-poster-modal" class="holiday-dialog" closedby="any" aria-labelledby="holiday-modal-title">
+    <div class="holiday-modal-card">
+      <h2 id="holiday-modal-title" class="sr-only" data-i18n="holiday_modal_title">
+        Ouvert pour les Fêtes (24, 25, 26, 31 Déc &amp; 01 Jan) — Menu Traiteur des Fêtes Pâtisserie Dzung
+      </h2>
+      <div class="holiday-modal-topbar">
+        <div class="holiday-lang-pills" role="group" aria-label="Choisir la langue">
+          <button type="button" class="holiday-lang-btn active" data-holiday-lang="fr">FR</button>
+          <button type="button" class="holiday-lang-btn" data-holiday-lang="vi">VI</button>
+          <button type="button" class="holiday-lang-btn" data-holiday-lang="en">EN</button>
+          <button type="button" class="holiday-lang-btn" data-holiday-lang="zh">中文</button>
+        </div>
+        <button type="button" class="holiday-close-btn" id="close-holiday-modal-btn" aria-label="Fermer">&times;</button>
+      </div>
+
+      <button type="button" class="holiday-poster-trigger" id="holiday-poster-cta-img" data-track="holiday_popup_poster_click" aria-label="Voir le Menu des Fêtes">
+        <img
+          id="holiday-poster-img"
+          class="holiday-poster-img"
+          alt="Pâtisserie Dzung — Ouvert 24, 25, 26, 31 Déc &amp; 01 Jan (10h30–20h00) · Menu Traiteur des Fêtes"
+          width="880"
+          height="1100"
+          decoding="async"
+        />
+      </button>
+
+      <div class="holiday-modal-actions">
+        <button type="button" class="btn-tactile btn-tactile-gold holiday-cta-primary" id="holiday-view-menu-btn" autofocus data-track="holiday_popup_catering_click" data-i18n="holiday_modal_cta">
+          ✦ VOIR LE MENU DES FÊTES &amp; COMMANDER ➔
+        </button>
+        <a href="tel:+15148808388" class="btn-tactile btn-tactile-ghost-light holiday-cta-call" data-track="holiday_popup_call_click" data-i18n="holiday_modal_call">
+          📞 (514) 880-8388
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==========================================================================
        QUÉBEC LAW 25 (LOI 25) COOKIE CONSENT BANNER & PRIVACY POLICY DIALOG
        ========================================================================== -->
   <aside id="consent-banner" class="dz-consent-banner" aria-label="Préférences de confidentialité" hidden>
@@ -2195,8 +2247,8 @@
   </dialog>
 
   <!-- Scripts: translations -> menu-data -> main -->
-  <script src="js/translations.js?v=20261208b" defer></script>
+  <script src="js/translations.js?v=20261212a" defer></script>
   <script src="js/menu-data.js?v=20261208b" defer></script>
-  <script src="js/main.js?v=20261208b" defer></script>
+  <script src="js/main.js?v=20261212a" defer></script>
 </body>
 </html>
