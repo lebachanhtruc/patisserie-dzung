@@ -417,11 +417,11 @@ const TRANSLATIONS = {
     holiday_b3: "<strong>Commande à la carte :</strong> plats individuels ou échange libre entre les Sets",
     holiday_dish_main: "Poulet Grillé Sel Pimenté",
     holiday_dish_left: "Salade Bœuf & Taro",
-    holiday_dish_right: "Fondue Tom-Yum",
+    holiday_dish_right: "Fondue Tom\u2011Yum",
     holiday_qr_pill: "SCANNEZ · MENU FÊTES",
     holiday_qr_sub: "Ouvrez le Menu des Fêtes sur votre téléphone",
     holiday_modal_cta: "✦ VOIR LE MENU DES FÊTES & COMMANDER ➔",
-    holiday_modal_call: "📞 (514) 880-8388"
+    holiday_modal_call: "(514) 880-8388"
   },
 
   vi: {
@@ -837,11 +837,11 @@ const TRANSLATIONS = {
     holiday_b3: "<strong>Đặt món lẻ linh hoạt</strong> theo số lượng, thoải mái đổi món",
     holiday_dish_main: "Gà Nướng Muối Ớt",
     holiday_dish_left: "Gỏi Bò Khoai Môn",
-    holiday_dish_right: "Lẩu Thái Tom-Yum",
+    holiday_dish_right: "Lẩu Thái Tom\u2011Yum",
     holiday_qr_pill: "QUÉT XEM MENU TIỆC",
     holiday_qr_sub: "Quét QR mở nhanh Set Menu Tiệc Lễ trên điện thoại",
     holiday_modal_cta: "✦ XEM SET MENU TIỆC LỄ & ĐẶT MÓN ➔",
-    holiday_modal_call: "📞 (514) 880-8388"
+    holiday_modal_call: "(514) 880-8388"
   },
 
   en: {
@@ -1257,11 +1257,11 @@ const TRANSLATIONS = {
     holiday_b3: "<strong>Order à la carte anytime:</strong> individual trays or mix & match freely",
     holiday_dish_main: "Chili-Salt Grilled Chicken",
     holiday_dish_left: "Beef & Crispy Taro Salad",
-    holiday_dish_right: "Tom-Yum Hotpot",
+    holiday_dish_right: "Tom\u2011Yum Hotpot",
     holiday_qr_pill: "SCAN · HOLIDAY MENU",
     holiday_qr_sub: "Scan to open our Festive Catering Menu on your phone",
     holiday_modal_cta: "✦ VIEW HOLIDAY CATERING MENU ➔",
-    holiday_modal_call: "📞 (514) 880-8388"
+    holiday_modal_call: "(514) 880-8388"
   },
 
   zh: {
@@ -1681,7 +1681,7 @@ const TRANSLATIONS = {
     holiday_qr_pill: "扫码查看佳节宴席",
     holiday_qr_sub: "手机扫码直达佳节宴席与单点定制菜单",
     holiday_modal_cta: "✦ 查看佳节宴席与定制菜单 ➔",
-    holiday_modal_call: "📞 (514) 880-8388"
+    holiday_modal_call: "(514) 880-8388"
   }
 };
 

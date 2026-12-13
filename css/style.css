@@ -7012,6 +7012,7 @@ dialog.privacy-dialog::backdrop {
   width: min(95vw, 960px);
   max-width: min(95vw, 960px);
   max-height: 94dvh;
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   overflow: visible;
   box-sizing: border-box;
   color: #FCF8F0;
@@ -7034,8 +7035,8 @@ dialog.privacy-dialog::backdrop {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 28px 34px 24px;
+  gap: 0;
+  padding: 0;
   background:
     radial-gradient(ellipse 75% 44% at 24% 12%, rgba(44, 128, 86, 0.34) 0%, transparent 66%),
     radial-gradient(ellipse 64% 46% at 80% 52%, rgba(232, 184, 88, 0.14) 0%, transparent 64%),
@@ -7045,8 +7046,23 @@ dialog.privacy-dialog::backdrop {
   border-radius: 24px;
   box-shadow: 0 30px 72px rgba(0, 0, 0, 0.62), 0 0 0 7px rgba(232, 184, 88, 0.14);
   max-height: 92dvh;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+}
+
+.holiday-modal-scroll {
+  position: relative;
+  z-index: 4;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 34px 24px;
 }
 
 /* Saigon Gach Bong heritage tile subtle background */
@@ -7106,15 +7122,16 @@ dialog.privacy-dialog::backdrop {
 /* Top Brand & Controls Bar */
 .holiday-modal-topbar {
   position: relative;
-  z-index: 4;
+  z-index: 5;
+  flex-shrink: 0;
   width: 100%;
   min-width: 0;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-left: 70px;
-  padding-right: 68px;
+  padding: 26px 102px 14px 104px;
 }
 
 .holiday-brand-bar {
@@ -7268,6 +7285,13 @@ dialog.privacy-dialog::backdrop {
   color: #F7DEA0;
 }
 
+html[lang="zh"] .holiday-sub-title {
+  font-style: normal;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 /* 5 Open Holiday Dates Strip */
 .holiday-schedule-box {
   background: rgba(7, 23, 16, 0.78);
@@ -7282,11 +7306,12 @@ dialog.privacy-dialog::backdrop {
 
 .holiday-dates-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 7px;
 }
 
 .holiday-date-tile {
+  min-width: 0;
   background: linear-gradient(180deg, rgba(26, 70, 50, 0.78) 0%, rgba(14, 42, 29, 0.92) 100%);
   border: 1.5px solid rgba(232, 184, 88, 0.44);
   border-radius: 11px;
@@ -7434,6 +7459,16 @@ dialog.privacy-dialog::backdrop {
   white-space: nowrap;
 }
 
+.holiday-call-icon {
+  flex-shrink: 0;
+  color: #F7DEA0;
+  transition: color 0.15s ease;
+}
+
+.holiday-cta-call:hover .holiday-call-icon {
+  color: currentColor;
+}
+
 /* RIGHT COLUMN: Real Dish Collage + Vector QR Plinth */
 .holiday-visual-col {
   display: flex;
@@ -7565,9 +7600,11 @@ dialog.privacy-dialog::backdrop {
 
 /* Compact Laptop Short Viewport Tuning (e.g. 1280x680 / 1440x740) */
 @media (max-height: 760px) and (min-width: 781px) {
-  .holiday-modal-card {
-    padding: 20px 36px 18px;
-    gap: 12px;
+  .holiday-modal-topbar {
+    padding: 20px 98px 10px 100px;
+  }
+  .holiday-modal-scroll {
+    padding: 2px 34px 18px;
   }
   .holiday-brand-logo {
     height: 38px;
@@ -7587,106 +7624,208 @@ dialog.privacy-dialog::backdrop {
 /* Mobile & Narrow Tablet Responsive Poster Layout */
 @media (max-width: 780px) {
   .holiday-dialog {
-    width: min(94vw, 450px);
-    max-width: min(94vw, 450px);
+    width: min(94vw, 440px);
+    max-width: min(94vw, 440px);
   }
 
   .holiday-modal-card {
-    padding: 18px 16px 16px;
-    gap: 12px;
     border-radius: 20px;
+    border-width: 2px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.64), 0 0 0 5px rgba(232, 184, 88, 0.14);
+  }
+
+  .holiday-frame-inner {
+    inset: 7px;
+    border-radius: 14px;
   }
 
   .holiday-garland-arc {
-    height: 30px;
+    height: 24px;
   }
 
   .holiday-corner-svg {
-    width: 72px;
-    height: 72px;
+    width: 54px;
+    height: 54px;
+    top: 0;
   }
+  .holiday-corner-svg.is-tl { left: 0; }
+  .holiday-corner-svg.is-tr { right: 0; }
 
   .holiday-corner-bot {
-    width: 38px;
-    height: 38px;
+    width: 26px;
+    height: 26px;
+    opacity: 0.88;
   }
 
   .holiday-modal-topbar {
-    padding-left: 0;
-    padding-right: 0;
-    padding-top: 22px;
+    padding: 20px 14px 8px;
     flex-direction: column-reverse;
     align-items: stretch;
-    gap: 10px;
+    gap: 7px;
   }
 
   .holiday-topbar-controls {
     width: 100%;
+    box-sizing: border-box;
     justify-content: space-between;
-  }
-
-  .holiday-brand-bar {
-    justify-content: center;
+    padding: 0 22px;
     gap: 8px;
   }
 
+  .holiday-lang-pills {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .holiday-lang-btn {
+    min-height: 30px;
+    padding: 0.24rem 0.56rem;
+    font-size: 0.7rem;
+  }
+
+  .holiday-close-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 1.35rem;
+  }
+
+  .holiday-brand-bar {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
   .holiday-brand-logo {
-    height: 36px;
+    height: 30px;
   }
 
   .holiday-ribbon-pill {
-    font-size: 0.66rem;
-    padding: 5px 12px;
-    letter-spacing: 0.09em;
+    font-size: 0.61rem;
+    padding: 4px 11px;
+    letter-spacing: 0.065em;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .holiday-modal-scroll {
+    padding: 2px 14px 14px;
   }
 
   .holiday-split-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
+  }
+
+  .holiday-copy-col {
+    gap: 9px;
   }
 
   .holiday-headline-wrap {
     text-align: center;
+    gap: 2px;
   }
 
   .holiday-main-title {
-    font-size: 1.65rem;
+    font-size: clamp(1.42rem, 6vw, 1.66rem);
+    line-height: 1.04;
   }
 
   .holiday-sub-title {
-    font-size: 0.96rem;
+    font-size: clamp(0.84rem, 3.6vw, 0.94rem);
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+
+  .holiday-schedule-box {
+    padding: 8px 8px 7px;
+    gap: 7px;
+    border-radius: 13px;
+  }
+
+  .holiday-dates-grid {
+    gap: 5px;
+  }
+
+  .holiday-date-tile {
+    padding: 6px 2px 5px;
+    border-radius: 9px;
+    gap: 1px;
+  }
+
+  .holiday-date-tile .h-day {
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
   }
 
   .holiday-date-tile .h-num {
-    font-size: 1.35rem;
+    font-size: 1.26rem;
+    line-height: 1.02;
   }
 
   .holiday-date-tile .h-mon {
-    font-size: 0.56rem;
+    font-size: 0.5rem;
+    letter-spacing: 0;
+    line-height: 1.15;
+    max-width: 100%;
   }
 
   .holiday-hours-strip {
-    font-size: 0.74rem;
-    padding: 6px 10px;
+    font-size: 0.68rem;
+    letter-spacing: 0.015em;
+    line-height: 1.25;
+    padding: 5px 10px;
+    gap: 6px;
+  }
+
+  .holiday-hours-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .holiday-catering-panel {
+    padding: 9px 11px;
+    gap: 5px;
+    border-radius: 13px;
+  }
+
+  .holiday-catering-kicker {
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+  }
+
+  .holiday-catering-bullets {
+    gap: 5px;
   }
 
   .holiday-catering-bullets li {
-    font-size: 0.86rem;
+    font-size: 0.8rem;
+    line-height: 1.32;
+    gap: 6px;
+  }
+
+  .holiday-catering-bullets .h-dia {
+    font-size: 0.64rem;
+    margin-top: 3px;
   }
 
   .holiday-visual-col {
     order: -1;
+    gap: 8px;
   }
 
   .holiday-collage-grid {
-    grid-template-columns: 1fr 1.15fr 1fr;
-    gap: 7px;
+    grid-template-columns: 1fr 1.16fr 1fr;
+    gap: 6px;
   }
 
   .holiday-dish-tile,
   .holiday-dish-tile.is-hero {
     grid-column: auto;
-    height: 92px;
+    height: 84px;
+    border-radius: 12px;
   }
 
   .holiday-dish-tile.is-hero {
@@ -7701,8 +7840,10 @@ dialog.privacy-dialog::backdrop {
 
   .holiday-dish-tile figcaption,
   .holiday-dish-tile.is-hero figcaption {
-    font-size: 0.66rem;
+    font-size: 0.63rem;
+    line-height: 1.14;
     padding: 14px 4px 5px;
+    text-wrap: balance;
   }
 
   /* Hide redundant QR on mobile since user is already on phone & has direct CTA button */
@@ -7712,15 +7853,142 @@ dialog.privacy-dialog::backdrop {
 
   .holiday-modal-actions {
     flex-direction: column;
+    gap: 7px;
   }
 
-  .holiday-cta-primary,
+  .holiday-cta-primary {
+    width: 100%;
+    flex: 0 0 auto;
+    min-height: 43px;
+    font-size: 0.77rem;
+    letter-spacing: 0.025em;
+    padding: 0.62em 0.9em;
+  }
+
   .holiday-cta-call {
     width: 100%;
     flex: 0 0 auto;
+    min-height: 40px;
+    font-size: 0.8rem;
+    padding: 0.54em 0.9em;
   }
 
   .dz-banquet-custom-box {
     padding: 14px 14px;
+  }
+}
+
+/* Narrow Mobile Width Tuning (<= 395px, e.g. iPhone SE 375px & iPhone 14 390px) */
+@media (max-width: 395px) {
+  .holiday-topbar-controls {
+    padding: 0 20px;
+  }
+
+  .holiday-lang-btn {
+    padding: 0.22rem 0.48rem;
+    font-size: 0.68rem;
+  }
+
+  .holiday-dates-grid {
+    gap: 4px;
+  }
+
+  .holiday-date-tile .h-mon {
+    font-size: 0.46rem;
+  }
+
+  .holiday-hours-strip {
+    font-size: 0.64rem;
+    padding: 5px 8px;
+  }
+}
+
+/* Short Mobile Screen Tuning (e.g. iPhone SE 375x667) */
+@media (max-width: 780px) and (max-height: 700px) {
+  .holiday-modal-topbar {
+    padding: 18px 12px 6px;
+    gap: 5px;
+  }
+
+  .holiday-brand-logo {
+    height: 26px;
+  }
+
+  .holiday-ribbon-pill {
+    font-size: 0.58rem;
+    padding: 3px 10px;
+  }
+
+  .holiday-modal-scroll {
+    padding: 2px 12px 12px;
+  }
+
+  .holiday-split-grid {
+    gap: 7px;
+  }
+
+  .holiday-copy-col {
+    gap: 7px;
+  }
+
+  .holiday-dish-tile,
+  .holiday-dish-tile.is-hero {
+    height: 74px;
+  }
+
+  .holiday-main-title {
+    font-size: 1.36rem;
+  }
+
+  .holiday-sub-title {
+    font-size: 0.81rem;
+  }
+
+  .holiday-schedule-box {
+    padding: 6px 6px 6px;
+    gap: 5px;
+  }
+
+  .holiday-date-tile {
+    padding: 5px 1px 4px;
+  }
+
+  .holiday-date-tile .h-num {
+    font-size: 1.18rem;
+  }
+
+  .holiday-hours-strip {
+    font-size: 0.63rem;
+    padding: 4px 8px;
+  }
+
+  .holiday-catering-panel {
+    padding: 7px 10px;
+    gap: 4px;
+  }
+
+  .holiday-catering-bullets {
+    gap: 4px;
+  }
+
+  .holiday-catering-bullets li {
+    font-size: 0.77rem;
+    line-height: 1.26;
+  }
+
+  .holiday-modal-actions {
+    gap: 6px;
+  }
+
+  .holiday-cta-primary {
+    min-height: 40px;
+    font-size: 0.74rem;
+    padding: 0.56em 0.8em;
+  }
+
+  .holiday-cta-call {
+    min-height: 38px;
+    font-size: 0.76rem;
+    padding: 0.48em 0.8em;
   }
 }

@@ -1066,12 +1066,24 @@ function isHolidayCampaignActive() {
 function syncHolidayPosterModalLang(lang) {
   const normalized = ['fr', 'vi', 'en', 'zh'].includes(lang) ? lang : 'fr';
   document.querySelectorAll('[data-holiday-lang]').forEach(btn => {
-    if (btn.getAttribute('data-holiday-lang') === normalized) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
+    const isActive = btn.getAttribute('data-holiday-lang') === normalized;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
   });
+
+  const ariaMap = {
+    fr: { close: 'Fermer', langGroup: 'Choisir la langue', poster: 'Voir le Menu des Fêtes' },
+    vi: { close: 'Đóng thông báo', langGroup: 'Chọn ngôn ngữ', poster: 'Xem Set Menu Tiệc Lễ' },
+    en: { close: 'Close', langGroup: 'Choose language', poster: 'View Holiday Catering Menu' },
+    zh: { close: '关闭窗口', langGroup: '选择语言', poster: '查看佳节宴席菜单' }
+  };
+  const labels = ariaMap[normalized] || ariaMap.fr;
+  const closeBtn = document.getElementById('close-holiday-modal-btn');
+  const langGroup = document.querySelector('#holiday-poster-modal .holiday-lang-pills');
+  const posterTrigger = document.getElementById('holiday-poster-cta-img');
+  if (closeBtn) closeBtn.setAttribute('aria-label', labels.close);
+  if (langGroup) langGroup.setAttribute('aria-label', labels.langGroup);
+  if (posterTrigger) posterTrigger.setAttribute('aria-label', labels.poster);
 }
 
 function hydrateHolidayModalMedia(dialog) {
@@ -1119,9 +1131,16 @@ function initHolidayPosterModal() {
   if (!dialog) return;
 
   const closeBtn = document.getElementById('close-holiday-modal-btn');
+  const scrollBody = document.getElementById('holiday-modal-scroll');
+  const modalCard = dialog.querySelector('.holiday-modal-card');
   const posterTrigger = document.getElementById('holiday-poster-cta-img');
   const viewMenuBtn = document.getElementById('holiday-view-menu-btn');
   const langBtns = dialog.querySelectorAll('[data-holiday-lang]');
+
+  function resetHolidayModalScroll() {
+    if (modalCard) modalCard.scrollTop = 0;
+    if (scrollBody) scrollBody.scrollTop = 0;
+  }
 
   function closeHolidayDialog() {
     if (holidayPopupTimer) {
@@ -1138,6 +1157,15 @@ function initHolidayPosterModal() {
     hydrateHolidayModalMedia(dialog);
     syncHolidayPosterModalLang(currentLang);
     dialog.showModal();
+    resetHolidayModalScroll();
+    if (closeBtn && typeof closeBtn.focus === 'function') {
+      try {
+        closeBtn.focus({ preventScroll: true });
+      } catch (_) {
+        closeBtn.focus();
+      }
+    }
+    requestAnimationFrame(resetHolidayModalScroll);
     trackEvent('holiday_popup_view', {
       lang: currentLang,
       view: currentView
