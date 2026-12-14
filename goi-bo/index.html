@@ -550,6 +550,12 @@
           sendQrEvent('instagram_perk_click', { ui_surface: 'goi_bo_qr' });
         });
       }
+      var fbLink = document.querySelector('a[href*="facebook.com"]');
+      if (fbLink) {
+        fbLink.addEventListener('click', function () {
+          sendQrEvent('facebook_click', { ui_surface: 'goi_bo_qr' });
+        });
+      }
     })();
   </script>
   <script src="/js/subpage-consent.js?v=20261214a" defer></script>
