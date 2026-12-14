@@ -724,12 +724,20 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    var dzHost = (window.location.hostname || '').toLowerCase();
+    var dzIsProdHost = dzHost === 'www.patisseriedzung.ca' || dzHost === 'patisseriedzung.ca';
+    var dzInternal = false;
     var dzConsent = null;
     var dzSavedAb = null;
     try {
+      var dzIntParam = new URLSearchParams(window.location.search).get('internal');
+      if (dzIntParam === '1') window.localStorage.setItem('dzung_internal_v1', '1');
+      else if (dzIntParam === '0') window.localStorage.removeItem('dzung_internal_v1');
+      dzInternal = window.localStorage.getItem('dzung_internal_v1') === '1';
       dzConsent = window.localStorage.getItem('dzung_consent_v1');
       dzSavedAb = window.localStorage.getItem('dzung_ab_hero_cta_v1');
     } catch (_) {}
+    window.__dzungAnalyticsBlocked = !dzIsProdHost || dzInternal;
     gtag('consent', 'default', {
       analytics_storage: dzConsent === 'granted' ? 'granted' : 'denied',
       ad_storage: 'denied',
@@ -737,23 +745,25 @@
       ad_personalization: 'denied',
       wait_for_update: 500
     });
-    var ga = document.createElement('script');
-    ga.async = true;
-    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-W9FL83TS52';
-    document.head.appendChild(ga);
-    gtag('js', new Date());
-    if (dzSavedAb === 'A' || dzSavedAb === 'B') {
-      gtag('set', 'user_properties', { ab_hero_cta: dzSavedAb });
-      gtag('config', 'G-W9FL83TS52', { send_page_view: true, ab_hero_cta: dzSavedAb });
-    } else {
-      gtag('config', 'G-W9FL83TS52', { send_page_view: true });
-    }
-    if (dzConsent === 'granted') {
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "zibylbhr9v");
+    if (!window.__dzungAnalyticsBlocked) {
+      var ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-W9FL83TS52';
+      document.head.appendChild(ga);
+      gtag('js', new Date());
+      if (dzSavedAb === 'A' || dzSavedAb === 'B') {
+        gtag('set', 'user_properties', { ab_hero_cta: dzSavedAb });
+        gtag('config', 'G-W9FL83TS52', { send_page_view: true, ab_hero_cta: dzSavedAb });
+      } else {
+        gtag('config', 'G-W9FL83TS52', { send_page_view: true });
+      }
+      if (dzConsent === 'granted') {
+        (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "zibylbhr9v");
+      }
     }
   </script>
   <style>
@@ -2125,7 +2135,7 @@
         <a href="/#catering">Traiteur</a>
         <a href="/goi-bo">Guide Gỏi Bò (28s)</a>
         <a href="https://www.facebook.com/patisseriedzung/" target="_blank" rel="noopener noreferrer" data-track="facebook_click">Facebook ↗</a>
-        <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+        <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer" data-track="directions_click">Google Maps ↗</a>
       </div>
     </div>
   </footer>
@@ -2398,7 +2408,7 @@
       });
     })();
   </script>
-  <script src="/js/subpage-consent.js?v=20261214a" defer></script>
+  <script src="/js/subpage-consent.js?v=20261214b" defer></script>
   <script src="/js/christmas-2026.js?v=20261212a" defer></script>
 </body>
 </html>

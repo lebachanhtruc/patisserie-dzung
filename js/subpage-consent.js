@@ -102,7 +102,7 @@
   }
 
   function loadClarity() {
-    if (window.__dzungClarityLoaded || typeof window.clarity === 'function') return;
+    if (window.__dzungAnalyticsBlocked || window.__dzungClarityLoaded || typeof window.clarity === 'function') return;
     window.__dzungClarityLoaded = true;
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };

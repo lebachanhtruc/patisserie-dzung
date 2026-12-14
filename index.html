@@ -654,6 +654,17 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 
+    var dzHost = (window.location.hostname || '').toLowerCase();
+    var dzIsProdHost = dzHost === 'www.patisseriedzung.ca' || dzHost === 'patisseriedzung.ca';
+    var dzInternal = false;
+    try {
+      var dzIntParam = new URLSearchParams(window.location.search).get('internal');
+      if (dzIntParam === '1') window.localStorage.setItem('dzung_internal_v1', '1');
+      else if (dzIntParam === '0') window.localStorage.removeItem('dzung_internal_v1');
+      dzInternal = window.localStorage.getItem('dzung_internal_v1') === '1';
+    } catch (_) {}
+    window.__dzungAnalyticsBlocked = !dzIsProdHost || dzInternal;
+
     var dzungSavedConsent = null;
     try {
       dzungSavedConsent = window.localStorage.getItem(window.DZUNG_CONSENT_KEY);
@@ -687,7 +698,7 @@
       wait_for_update: 500
     });
 
-    if (window.DZUNG_GA4_ID && /^G-[A-Z0-9]+$/i.test(window.DZUNG_GA4_ID)) {
+    if (!window.__dzungAnalyticsBlocked && window.DZUNG_GA4_ID && /^G-[A-Z0-9]+$/i.test(window.DZUNG_GA4_ID)) {
       var gaScript = document.createElement('script');
       gaScript.async = true;
       gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.DZUNG_GA4_ID);
@@ -700,9 +711,9 @@
       });
     }
 
-    // Microsoft Clarity loader — strictly gated on Law 25 analytics opt-in
+    // Microsoft Clarity loader — strictly gated on Law 25 analytics opt-in & prod host
     window.dzungLoadClarity = function () {
-      if (window.__dzungClarityLoaded || !window.DZUNG_CLARITY_ID) return;
+      if (window.__dzungAnalyticsBlocked || window.__dzungClarityLoaded || !window.DZUNG_CLARITY_ID) return;
       window.__dzungClarityLoaded = true;
       (function (c, l, a, r, i, t, y) {
         c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
@@ -1194,7 +1205,7 @@
                 3–4 tables sur place (premier arrivé, premier servi, sans réservation) · Stationnement privé gratuit devant la boutique.
               </p>
               <div class="dz-col-cta dz-col-cta-stack">
-                <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-tactile-dark" style="width: 100%; text-align: center;" data-i18n="banner_btn_map">
+                <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-tactile-dark" style="width: 100%; text-align: center;" data-track="directions_click" data-i18n="banner_btn_map">
                   📍 ITINÉRAIRE GOOGLE MAPS ↗
                 </a>
                 <a href="https://www.ubereats.com/ca/store/sandwicherie-dzung/OvjZxhSPTG2GgmX3JNVUXw" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-tactile-outline dz-ubereats-pill" data-track="ubereats_click" data-i18n="ubereats_pill_btn">
@@ -1636,7 +1647,7 @@
             Savourez nos baguettes vietnamiennes fraîches et croustillantes, nos snacks de rue authentiques et nos boissons rafraîchissantes au 5918 Avenue Auteuil, Brossard, QC.
           </p>
           <div class="lk-btn-row" style="margin-top: 1.35rem;">
-            <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-tactile-dark" data-i18n="banner_btn_map">
+            <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-tactile-dark" data-track="directions_click" data-i18n="banner_btn_map">
               📍 ITINÉRAIRE GOOGLE MAPS ↗
             </a>
             <button type="button" class="btn-tactile btn-tactile-outline" onclick="navigateToView('home')" data-i18n="btn_back_home">
@@ -1827,7 +1838,7 @@
                 </div>
               </div>
               <div class="footer-location-btns">
-                <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-tactile-gold" data-i18n="map_btn_directions">
+                <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-tactile-gold" data-track="directions_click" data-i18n="map_btn_directions">
                   📍 Ouvrir l'Itinéraire dans Google Maps ↗
                 </a>
                 <a href="https://www.ubereats.com/ca/store/sandwicherie-dzung/OvjZxhSPTG2GgmX3JNVUXw" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-tactile-outline" data-track="ubereats_click" data-i18n="ubereats_pill_btn">
@@ -1902,7 +1913,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
               <span>Facebook</span>
             </a>
-            <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer" class="social-link" title="Google Maps Pâtisserie Dzung" aria-label="Google Maps">
+            <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer" class="social-link" data-track="directions_click" title="Google Maps Pâtisserie Dzung" aria-label="Google Maps">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
             </a>
           </div>
@@ -1920,10 +1931,10 @@
           <h2 class="footer-title" data-i18n="footer_contact">Visiter &amp; Contact</h2>
           <div class="contact-info-list">
             <div class="contact-info-item">
-              <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer" data-i18n="footer_address">5918 Avenue Auteuil, Brossard, QC J4Z 1N2, Canada</a>
+              <a href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714691,-73.4613397,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d?entry=ttu" target="_blank" rel="noopener noreferrer" data-track="directions_click" data-i18n="footer_address">5918 Avenue Auteuil, Brossard, QC J4Z 1N2, Canada</a>
             </div>
             <div class="contact-info-item">
-              <a href="tel:+15148808388" data-i18n="footer_phone">Téléphone: (514) 880-8388</a>
+              <a href="tel:+15148808388" data-track="call_click" data-call-location="footer_phone" data-i18n="footer_phone">Téléphone: (514) 880-8388</a>
             </div>
             <div class="contact-info-item">
               <a href="mailto:patisseriedzung@gmail.com" data-i18n="footer_email">patisseriedzung@gmail.com</a>
