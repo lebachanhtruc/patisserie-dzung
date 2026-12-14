@@ -905,7 +905,10 @@ function navigateToView(viewName, updateHash = true, shouldFocus = false) {
     }
   };
 
-  if (typeof document.startViewTransition === 'function' && !document.hidden) {
+  const prefersReducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const allowViewTransition = typeof document.startViewTransition === 'function' && !document.hidden && window.innerWidth > 900 && !prefersReducedMotion;
+
+  if (allowViewTransition) {
     try {
       const transition = document.startViewTransition(() => {
         applyViewChange();
@@ -1335,24 +1338,83 @@ function initLanguage() {
   });
 }
 
+let langSwitchToken = 0;
+
+function yieldAfterPaint(fn) {
+  requestAnimationFrame(() => setTimeout(fn, 0));
+}
+
+function translateScopedNodes(root, lang) {
+  if (!root || typeof TRANSLATIONS === 'undefined' || !TRANSLATIONS[lang]) return;
+  const t = TRANSLATIONS[lang];
+  const menuCount = typeof MENU_ITEMS !== 'undefined' ? String(MENU_ITEMS.length) : '40';
+  root.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) {
+      const value = typeof t[key] === 'string' ? t[key].replace(/\{\{COUNT\}\}/g, menuCount) : t[key];
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        el.value = value;
+      } else {
+        el.innerHTML = value;
+      }
+    }
+  });
+}
+
 function switchLanguage(lang) {
+  const token = ++langSwitchToken;
   currentLang = lang;
-  localStorage.setItem('patisserie_dzung_lang', lang);
+  try { localStorage.setItem('patisserie_dzung_lang', lang); } catch (_) {}
+
+  // 1. Immediate visual feedback for INP (<30ms): translate only what is currently visible
   updateLanguageUI(lang);
-  applyTranslations(lang);
-  syncHeroCinemaUI(lang);
-  renderHomeFeaturedDishes();
-  renderBapXaoAllergens();
-  syncTeaserReelBtnText();
-  renderMenu(currentCategory);
-  if (typeof updateMenuTabCounts === 'function') updateMenuTabCounts();
-  if (typeof renderMobileCategorySheet === 'function') renderMobileCategorySheet();
-  if (typeof syncMobileBarCategoryLabel === 'function') syncMobileBarCategoryLabel();
-  if (typeof updateMenuTabsScrollCue === 'function') requestAnimationFrame(updateMenuTabsScrollCue);
-  if (typeof renderBanquetSetMenus === 'function') renderBanquetSetMenus();
-  renderGallery(currentGalleryFilter);
-  renderCartItems();
-  updateStoreOpenStatus();
+  const holidayDialog = document.getElementById('holiday-poster-modal');
+  const isHolidayOpen = !!(holidayDialog && holidayDialog.open);
+
+  if (isHolidayOpen) {
+    translateScopedNodes(holidayDialog, lang);
+  } else {
+    translateScopedNodes(document.querySelector('.site-header'), lang);
+    translateScopedNodes(document.getElementById(`view-${currentView}`), lang);
+    if (currentView === 'home') {
+      syncHeroCinemaUI(lang);
+      syncTeaserReelBtnText();
+    } else if (currentView === 'menu') {
+      renderMenu(currentCategory);
+      if (typeof updateMenuTabCounts === 'function') updateMenuTabCounts();
+      if (typeof syncMobileBarCategoryLabel === 'function') syncMobileBarCategoryLabel();
+    } else if (currentView === 'catering') {
+      if (typeof renderBanquetSetMenus === 'function') renderBanquetSetMenus();
+    } else if (currentView === 'gallery') {
+      renderGallery(currentGalleryFilter);
+    }
+    updateStoreOpenStatus();
+  }
+
+  // 2. Yield after next paint to sync off-screen views without blocking touch INP
+  yieldAfterPaint(() => {
+    if (token !== langSwitchToken) return;
+    applyTranslations(lang);
+    syncHeroCinemaUI(lang);
+    renderHomeFeaturedDishes();
+    renderBapXaoAllergens();
+    syncTeaserReelBtnText();
+    if (isHolidayOpen || currentView !== 'menu') {
+      renderMenu(currentCategory);
+      if (typeof updateMenuTabCounts === 'function') updateMenuTabCounts();
+      if (typeof syncMobileBarCategoryLabel === 'function') syncMobileBarCategoryLabel();
+    }
+    if (typeof renderMobileCategorySheet === 'function') renderMobileCategorySheet();
+    if (typeof updateMenuTabsScrollCue === 'function') requestAnimationFrame(updateMenuTabsScrollCue);
+    if (isHolidayOpen || currentView !== 'catering') {
+      if (typeof renderBanquetSetMenus === 'function') renderBanquetSetMenus();
+    }
+    if (isHolidayOpen || currentView !== 'gallery') {
+      renderGallery(currentGalleryFilter);
+    }
+    renderCartItems();
+    updateStoreOpenStatus();
+  });
 }
 
 function updateLanguageUI(lang) {
@@ -1442,7 +1504,7 @@ function initNavbar() {
     } else {
       header.classList.remove('scrolled');
     }
-  });
+  }, { passive: true });
 
   if (mobileToggle && navMenu) {
     mobileToggle.addEventListener('click', (e) => {
