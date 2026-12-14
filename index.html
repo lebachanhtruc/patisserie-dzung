@@ -650,6 +650,10 @@
     window.DZUNG_GA4_ID = 'G-W9FL83TS52';
     window.DZUNG_CLARITY_ID = 'zibylbhr9v';
     window.DZUNG_CONSENT_KEY = 'dzung_consent_v1';
+    window.DZUNG_CONSENT_TS_KEY = 'dzung_consent_ts_v1';
+    window.DZUNG_CONSENT_VER_KEY = 'dzung_consent_ver_v1';
+    window.DZUNG_CONSENT_VERSION = '2026-12';
+    window.DZUNG_CONSENT_TTL_MS = 365 * 24 * 60 * 60 * 1000;
     window.DZUNG_AB_HERO_KEY = 'dzung_ab_hero_cta_v1';
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -667,7 +671,21 @@
 
     var dzungSavedConsent = null;
     try {
-      dzungSavedConsent = window.localStorage.getItem(window.DZUNG_CONSENT_KEY);
+      var dzRawConsent = window.localStorage.getItem(window.DZUNG_CONSENT_KEY);
+      var dzConsentTs = Number(window.localStorage.getItem(window.DZUNG_CONSENT_TS_KEY) || 0);
+      if (dzRawConsent === 'granted' || dzRawConsent === 'denied') {
+        if (dzConsentTs > 0 && (Date.now() - dzConsentTs) > window.DZUNG_CONSENT_TTL_MS) {
+          window.localStorage.removeItem(window.DZUNG_CONSENT_KEY);
+          window.localStorage.removeItem(window.DZUNG_CONSENT_TS_KEY);
+          window.localStorage.removeItem(window.DZUNG_CONSENT_VER_KEY);
+        } else {
+          dzungSavedConsent = dzRawConsent;
+          if (!dzConsentTs) {
+            window.localStorage.setItem(window.DZUNG_CONSENT_TS_KEY, String(Date.now()));
+            window.localStorage.setItem(window.DZUNG_CONSENT_VER_KEY, window.DZUNG_CONSENT_VERSION);
+          }
+        }
+      }
     } catch (_) {}
 
     // Resolve 50/50 Hero CTA A/B variant BEFORE gtag config/page_view to eliminate (not set) in GA4
@@ -697,6 +715,8 @@
       ad_personalization: 'denied',
       wait_for_update: 500
     });
+    window.gtag('set', 'ads_data_redaction', true);
+    window.gtag('set', 'url_passthrough', true);
 
     if (!window.__dzungAnalyticsBlocked && window.DZUNG_GA4_ID && /^G-[A-Z0-9]+$/i.test(window.DZUNG_GA4_ID)) {
       var gaScript = document.createElement('script');
@@ -2494,7 +2514,7 @@
   <!-- Scripts: translations -> menu-data -> main -> seasonal christmas -->
   <script src="js/translations.js?v=20261212d" defer></script>
   <script src="js/menu-data.js?v=20261212c" defer></script>
-  <script src="js/main.js?v=20261214b" defer></script>
+  <script src="js/main.js?v=20261214c" defer></script>
   <script src="js/christmas-2026.js?v=20261212a" defer></script>
 </body>
 </html>

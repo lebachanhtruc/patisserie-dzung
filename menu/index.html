@@ -734,7 +734,21 @@
       if (dzIntParam === '1') window.localStorage.setItem('dzung_internal_v1', '1');
       else if (dzIntParam === '0') window.localStorage.removeItem('dzung_internal_v1');
       dzInternal = window.localStorage.getItem('dzung_internal_v1') === '1';
-      dzConsent = window.localStorage.getItem('dzung_consent_v1');
+      var dzRawConsent = window.localStorage.getItem('dzung_consent_v1');
+      var dzConsentTs = Number(window.localStorage.getItem('dzung_consent_ts_v1') || 0);
+      if (dzRawConsent === 'granted' || dzRawConsent === 'denied') {
+        if (dzConsentTs > 0 && (Date.now() - dzConsentTs) > 31536000000) {
+          window.localStorage.removeItem('dzung_consent_v1');
+          window.localStorage.removeItem('dzung_consent_ts_v1');
+          window.localStorage.removeItem('dzung_consent_ver_v1');
+        } else {
+          dzConsent = dzRawConsent;
+          if (!dzConsentTs) {
+            window.localStorage.setItem('dzung_consent_ts_v1', String(Date.now()));
+            window.localStorage.setItem('dzung_consent_ver_v1', '2026-12');
+          }
+        }
+      }
       dzSavedAb = window.localStorage.getItem('dzung_ab_hero_cta_v1');
     } catch (_) {}
     window.__dzungAnalyticsBlocked = !dzIsProdHost || dzInternal;
@@ -745,6 +759,8 @@
       ad_personalization: 'denied',
       wait_for_update: 500
     });
+    gtag('set', 'ads_data_redaction', true);
+    gtag('set', 'url_passthrough', true);
     if (!window.__dzungAnalyticsBlocked) {
       var ga = document.createElement('script');
       ga.async = true;
@@ -2397,7 +2413,8 @@
         var evName = el.getAttribute('data-track');
         var payload = {
           link_text: (el.textContent || '').trim().slice(0, 60),
-          page_path: window.location.pathname
+          page_path: window.location.pathname,
+          transport_type: 'beacon'
         };
         if (evName === 'call_click') {
           payload.call_location = el.closest('.mob-bar')
@@ -2408,7 +2425,7 @@
       });
     })();
   </script>
-  <script src="/js/subpage-consent.js?v=20261214b" defer></script>
+  <script src="/js/subpage-consent.js?v=20261214c" defer></script>
   <script src="/js/christmas-2026.js?v=20261212a" defer></script>
 </body>
 </html>

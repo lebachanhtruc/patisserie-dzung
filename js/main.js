@@ -593,14 +593,26 @@ function setClarityTag(key, value) {
   }
 }
 
+const BEACON_EVENTS = new Set([
+  'call_click',
+  'ubereats_click',
+  'directions_click',
+  'facebook_click',
+  'instagram_click'
+]);
+
 function trackEvent(eventName, params = {}) {
   if (typeof window.gtag === 'function' && window.DZUNG_GA4_ID) {
-    window.gtag('event', eventName, {
+    const payload = {
       ab_hero_cta: activeHeroVariant,
       view: currentView,
       lang: currentLang,
       ...params
-    });
+    };
+    if (BEACON_EVENTS.has(eventName)) {
+      payload.transport_type = 'beacon';
+    }
+    window.gtag('event', eventName, payload);
   }
 }
 
@@ -701,7 +713,20 @@ function initAnalyticsTracking() {
 
 function getSavedConsent() {
   try {
-    return window.localStorage.getItem(window.DZUNG_CONSENT_KEY || 'dzung_consent_v1');
+    const key = window.DZUNG_CONSENT_KEY || 'dzung_consent_v1';
+    const tsKey = window.DZUNG_CONSENT_TS_KEY || 'dzung_consent_ts_v1';
+    const verKey = window.DZUNG_CONSENT_VER_KEY || 'dzung_consent_ver_v1';
+    const ttl = window.DZUNG_CONSENT_TTL_MS || 31536000000;
+    const val = window.localStorage.getItem(key);
+    if (val !== 'granted' && val !== 'denied') return null;
+    const ts = Number(window.localStorage.getItem(tsKey) || 0);
+    if (ts > 0 && Date.now() - ts > ttl) {
+      window.localStorage.removeItem(key);
+      window.localStorage.removeItem(tsKey);
+      window.localStorage.removeItem(verKey);
+      return null;
+    }
+    return val;
   } catch (_) {
     return null;
   }
@@ -725,6 +750,8 @@ function applyConsentChoice(choice) {
   const normalized = choice === 'granted' ? 'granted' : 'denied';
   try {
     window.localStorage.setItem(window.DZUNG_CONSENT_KEY || 'dzung_consent_v1', normalized);
+    window.localStorage.setItem(window.DZUNG_CONSENT_TS_KEY || 'dzung_consent_ts_v1', String(Date.now()));
+    window.localStorage.setItem(window.DZUNG_CONSENT_VER_KEY || 'dzung_consent_ver_v1', window.DZUNG_CONSENT_VERSION || '2026-12');
   } catch (_) {}
 
   if (typeof window.gtag === 'function') {
@@ -867,6 +894,7 @@ function navigateToView(viewName, updateHash = true, shouldFocus = false) {
         view_name: normalizedView,
         prev_view: prevView
       });
+      // Sole SPA page_view emitter (GA4 Enhanced Measurement history-event auto page_view is disabled)
       if (typeof window.gtag === 'function' && window.DZUNG_GA4_ID) {
         window.gtag('event', 'page_view', {
           page_title: `Pâtisserie Dzung — ${normalizedView}`,
