@@ -535,10 +535,10 @@
       var callBtn = document.querySelector('.top-call-btn');
       if (callBtn) {
         callBtn.addEventListener('click', function () {
-          sendQrEvent('call_click', { source: 'goi_bo_qr' });
+          sendQrEvent('call_click', { ui_surface: 'goi_bo_qr', call_location: 'goi_bo_header' });
         });
       }
-      var menuLink = document.querySelector('a[href="/#menu"]');
+      var menuLink = document.querySelector('a[href="/menu"], a[href="/#menu"]');
       if (menuLink) {
         menuLink.addEventListener('click', function () {
           sendQrEvent('qr_to_menu_click', { dish: 'goi-bo-khoai-mon' });
@@ -547,11 +547,12 @@
       var igLink = document.querySelector('a[href*="instagram.com"]');
       if (igLink) {
         igLink.addEventListener('click', function () {
-          sendQrEvent('instagram_perk_click', { source: 'goi_bo_qr' });
+          sendQrEvent('instagram_perk_click', { ui_surface: 'goi_bo_qr' });
         });
       }
     })();
   </script>
+  <script src="/js/subpage-consent.js?v=20261214a" defer></script>
   <script src="/js/christmas-2026.js?v=20261212a" defer></script>
 </body>
 </html>

@@ -684,12 +684,18 @@ function initAnalyticsTracking() {
   document.addEventListener('click', (e) => {
     const tracked = e.target.closest('[data-track]');
     if (!tracked) return;
-    trackEvent(tracked.getAttribute('data-track'), {
+    const eventName = tracked.getAttribute('data-track');
+    const callLocation = tracked.getAttribute('data-call-location') || '';
+    const payload = {
       link_text: (tracked.textContent || '').trim().slice(0, 60),
       source_id: tracked.id || '',
       view: currentView,
       lang: currentLang
-    });
+    };
+    if (callLocation) {
+      payload.call_location = callLocation;
+    }
+    trackEvent(eventName, payload);
   });
 }
 
@@ -1902,7 +1908,7 @@ function toggleTeaserReelPlay() {
   if (video.paused || video.ended) {
     video.muted = false;
     video.play().catch(() => {});
-    trackEvent('reel_play', { item: 'hot-xoi-ga', source: 'home_teaser', lang: currentLang });
+    trackEvent('reel_play', { item: 'hot-xoi-ga', ui_surface: 'home_teaser', lang: currentLang });
   } else {
     video.pause();
   }
@@ -1919,7 +1925,7 @@ function openReelInGallery() {
   });
   renderGallery('videos');
   openGalleryLightbox('gal-reel-xoi-ga');
-  trackEvent('reel_play', { item: 'hot-xoi-ga', source: 'gallery_lightbox', lang: currentLang });
+  trackEvent('reel_play', { item: 'hot-xoi-ga', ui_surface: 'gallery_lightbox', lang: currentLang });
 }
 
 function handleDishTutorialToggle(detailsEl) {
@@ -2697,7 +2703,7 @@ function renderBanquetSetMenus() {
 
         <div class="dz-banquet-card-foot">
           <p class="dz-banquet-price-hint">${priceLabel}</p>
-          <a href="tel:+15148808388" class="${ctaBtnClass}" data-track="catering_set_call_click">
+          <a href="tel:+15148808388" class="${ctaBtnClass}" data-track="call_click" data-call-location="catering_set">
             ${ctaText}
           </a>
         </div>
@@ -2904,7 +2910,7 @@ function openDishVideoReel(reelId) {
   document.querySelectorAll('.gallery-filter-btn').forEach(b => {
     b.classList.toggle('active', b.getAttribute('data-gallery-filter') === 'all');
   });
-  trackEvent('reel_play', { item: reelId, source: 'menu_card', lang: currentLang });
+  trackEvent('reel_play', { item: reelId, ui_surface: 'menu_card', lang: currentLang });
   openGalleryLightbox(reelId);
 }
 
@@ -3135,7 +3141,7 @@ function changeCartQty(cartKey, delta) {
 
 function checkoutOrder() {
   const t = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
-  trackEvent('call_click', { source: 'order_dialog', dish_id: currentOrderDishId || 'general', lang: currentLang });
+  trackEvent('call_click', { ui_surface: 'order_dialog', call_location: 'order_dialog', dish_id: currentOrderDishId || 'general', lang: currentLang });
   showToast(t.toast_added || '📞 Appelez le (514) 880-8388 !');
   window.location.href = 'tel:+15148808388';
 }
